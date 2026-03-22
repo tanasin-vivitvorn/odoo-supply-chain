@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mrp_production_form_jwl" model="ir.ui.view">
+        <field name="name">mrp.production.form.jwl</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="routing_template_id"/>
+                <field name="compliance_version" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object" name="action_view_trace_assets" icon="fa-diamond">
+                    <field name="trace_asset_ids" widget="statinfo" string="Trace Assets"/>
+                </button>
+            </xpath>
+
+            <!-- Add Attributes tab to notebook -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Attributes" name="attributes">
+                    <div class="alert alert-info mb-2" role="alert">
+                        <p class="mb-0">
+                            <strong>Note:</strong> Expose allows sharing this attribute externally (e.g., blockchain). Default is false.
+                        </p>
+                    </div>
+                    <field name="x_attr_line_ids" nolabel="1">
+                        <list string="Attributes" editable="bottom" default_order="sequence, key">
+                            <field name="sequence" widget="handle"/>
+                            <field name="key" placeholder="e.g. purity, temperature, batch_id"/>
+                            <field name="value" placeholder="e.g. 99.99, 1050C, MELT-2026-0001"/>
+                            <field name="expose" widget="boolean_toggle"/>
+                        </list>
+                        <form>
+                            <sheet>
+                                <group>
+                                    <group>
+                                        <field name="sequence"/>
+                                        <field name="key" placeholder="e.g. purity, temperature, batch_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="expose" widget="boolean_toggle"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="value" placeholder="e.g. 99.99, 1050C, MELT-2026-0001"/>
+                                </group>
+                            </sheet>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Form view for jwl.mo.attribute (optional, already defined inline) -->
+    <record id="view_jwl_mo_attribute_form" model="ir.ui.view">
+        <field name="name">jwl.mo.attribute.form</field>
+        <field name="model">jwl.mo.attribute</field>
+        <field name="arch" type="xml">
+            <form string="Manufacturing Order Attribute">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="production_id" readonly="1"/>
+                            <field name="sequence"/>
+                            <field name="key" placeholder="e.g. purity, temperature, batch_id"/>
+                        </group>
+                        <group>
+                            <field name="expose" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="value" placeholder="e.g. 99.99, 1050C, MELT-2026-0001"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List view for jwl.mo.attribute (optional) -->
+    <record id="view_jwl_mo_attribute_list" model="ir.ui.view">
+        <field name="name">jwl.mo.attribute.list</field>
+        <field name="model">jwl.mo.attribute</field>
+        <field name="arch" type="xml">
+            <list string="Manufacturing Order Attributes">
+                <field name="sequence" widget="handle"/>
+                <field name="production_id"/>
+                <field name="key"/>
+                <field name="value"/>
+                <field name="expose" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+</odoo>
+

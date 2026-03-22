@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_jwl_trace_scrap_origin_tree" model="ir.ui.view">
+        <field name="name">jwl.trace.scrap.origin.tree</field>
+        <field name="model">jwl.trace.scrap_origin</field>
+        <field name="arch" type="xml">
+            <list string="Scrap Origins">
+                <field name="origin_type"/>
+                <field name="reference_lot_id"/>
+                <field name="reference_text"/>
+                <field name="contributed_weight_grams"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_jwl_trace_scrap_origin_form" model="ir.ui.view">
+        <field name="name">jwl.trace.scrap.origin.form</field>
+        <field name="model">jwl.trace.scrap_origin</field>
+        <field name="arch" type="xml">
+            <form string="Scrap Origin">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="scrap_lot_id"/>
+                            <field name="origin_type"/>
+                            <field name="reference_lot_id" invisible="origin_type == 'external'" required="origin_type != 'external'"/>
+                            <field name="reference_text" invisible="origin_type != 'external'" required="origin_type == 'external'"/>
+                        </group>
+                        <group>
+                            <field name="contributed_weight_grams"/>
+                            <field name="evidence_attachment_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes" widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
+

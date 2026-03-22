@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_jwl_assay_report_tree" model="ir.ui.view">
+        <field name="name">jwl.assay.report.tree</field>
+        <field name="model">jwl.assay.report</field>
+        <field name="arch" type="xml">
+            <list string="Assay Reports">
+                <field name="report_number"/>
+                <field name="piece_serial"/>
+                <field name="status" widget="badge" decoration-success="status == 'passed'" decoration-danger="status == 'failed'"/>
+                <field name="assay_date"/>
+                <field name="hallmark_code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_jwl_assay_report_form" model="ir.ui.view">
+        <field name="name">jwl.assay.report.form</field>
+        <field name="model">jwl.assay.report</field>
+        <field name="arch" type="xml">
+            <form string="Assay Report">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="report_number"/>
+                            <field name="piece_asset_id"/>
+                            <field name="piece_serial" readonly="1"/>
+                            <field name="status" widget="statusbar"/>
+                        </group>
+                        <group>
+                            <field name="assay_date"/>
+                            <field name="hallmark_code"/>
+                            <field name="document_hash_sha256" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="purity_result" widget="text"/>
+                    </group>
+                    <group>
+                        <field name="attachment_id" widget="binary"/>
+                    </group>
+                    <group>
+                        <field name="notes" widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_jwl_assay_report" model="ir.actions.act_window">
+        <field name="name">Assay Reports</field>
+        <field name="res_model">jwl.assay.report</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
+

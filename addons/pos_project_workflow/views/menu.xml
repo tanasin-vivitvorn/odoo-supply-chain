@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pos_workflow_root" name="Laundry Workflow" parent="project.menu_main_pm" sequence="90"/>
+    <record id="action_completed_laundry_jobs" model="ir.actions.act_window">
+        <field name="name">Completed Laundry Jobs</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[["stage_id.name", "=", "เสร็จ"]]</field>
+    </record>
+    <menuitem id="menu_completed_laundry_jobs" name="Completed Laundry Jobs" parent="menu_pos_workflow_root" action="action_completed_laundry_jobs"/>
+</odoo>

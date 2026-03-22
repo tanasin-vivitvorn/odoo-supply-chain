@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-extend="point_of_sale.Receipt">
+    <t t-jquery=".pos-receipt" t-operation="append">
+      <div class="poswf-qr" style="text-align:center; margin-top:10px;">
+        <!-- ใช้ชื่อออเดอร์บน receipt โดยตรง -->
+        <t t-set="orderName">receipt.order.name</t>
+
+        <!-- แสดง URL (ถ้าอยากโชว์) -->
+        <div style="font-size:12px; margin-bottom:4px;">
+          <span>Track this order:</span>
+          <div t-esc="'/poswf/track/' + orderName"/>
+        </div>
+
+        <!-- ใช้ route ใหม่ ไม่แตะ reportlab -->
+        <img t-att-src="'/poswf/qr/' + orderName" alt="QR" style="width:128px;height:128px;"/>
+
+        <div style="font-size:12px; margin-top:4px;">
+          <b>Order:</b> <t t-esc="orderName"/>
+        </div>
+      </div>
+    </t>
+  </t>
+</templates>

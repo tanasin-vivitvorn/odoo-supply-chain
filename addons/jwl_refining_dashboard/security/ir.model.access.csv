@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_refining_metric_line_user,jwl.refining.metric.line.user,model_jwl_refining_metric_line,base.group_user,1,1,1,1
+

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Products (Finished Jewelry) -->
+        <record id="product_template_gold_ring" model="product.template">
+            <field name="name">18K Gold Ring - Classic Design</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="list_price" eval="15000.0"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="product_product_gold_ring" model="product.product">
+            <field name="product_tmpl_id" ref="product_template_gold_ring"/>
+        </record>
+
+        <record id="product_template_silver_bracelet" model="product.template">
+            <field name="name">925 Silver Bracelet - Elegant</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="list_price" eval="8500.0"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="product_product_silver_bracelet" model="product.product">
+            <field name="product_tmpl_id" ref="product_template_silver_bracelet"/>
+        </record>
+
+        <record id="product_template_platinum_necklace" model="product.template">
+            <field name="name">Platinum Necklace - Premium Collection</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="list_price" eval="45000.0"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="website_published" eval="True"/>
+        </record>
+
+        <record id="product_product_platinum_necklace" model="product.product">
+            <field name="product_tmpl_id" ref="product_template_platinum_necklace"/>
+        </record>
+
+        <!-- Demo Products (Raw Materials/Scrap) -->
+        <record id="product_template_gold_scrap" model="product.template">
+            <field name="name">Gold Scrap Material</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="website_published" eval="False"/>
+        </record>
+
+        <record id="product_product_gold_scrap" model="product.product">
+            <field name="product_tmpl_id" ref="product_template_gold_scrap"/>
+        </record>
+
+        <record id="product_template_silver_scrap" model="product.template">
+            <field name="name">Silver Scrap Material</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="website_published" eval="False"/>
+        </record>
+
+        <record id="product_product_silver_scrap" model="product.product">
+            <field name="product_tmpl_id" ref="product_template_silver_scrap"/>
+        </record>
+
+        <record id="product_template_platinum_scrap" model="product.template">
+            <field name="name">Platinum Scrap Material</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="website_published" eval="False"/>
+        </record>
+
+        <record id="product_product_platinum_scrap" model="product.product">
+            <field name="product_tmpl_id" ref="product_template_platinum_scrap"/>
+        </record>
+
+        <!-- Demo Stock Lots (Scrap) -->
+        <record id="stock_lot_scrap_gold_001" model="stock.lot">
+            <field name="name">SCRAP-GOLD-001</field>
+            <field name="product_id" ref="product_product_gold_scrap"/>
+            <field name="company_id" eval="False"/>
+            <field name="is_jewelry_scrap" eval="True"/>
+            <field name="lot_weight_grams" eval="25.5"/>
+            <field name="origin_complete" eval="True"/>
+        </record>
+
+        <record id="stock_lot_scrap_silver_001" model="stock.lot">
+            <field name="name">SCRAP-SILVER-001</field>
+            <field name="product_id" ref="product_product_silver_scrap"/>
+            <field name="company_id" eval="False"/>
+            <field name="is_jewelry_scrap" eval="True"/>
+            <field name="lot_weight_grams" eval="18.2"/>
+            <field name="origin_complete" eval="True"/>
+        </record>
+
+        <record id="stock_lot_scrap_platinum_001" model="stock.lot">
+            <field name="name">SCRAP-PLATINUM-001</field>
+            <field name="product_id" ref="product_product_platinum_scrap"/>
+            <field name="company_id" eval="False"/>
+            <field name="is_jewelry_scrap" eval="True"/>
+            <field name="lot_weight_grams" eval="12.8"/>
+            <field name="origin_complete" eval="True"/>
+        </record>
+
+        <!-- Demo Finished Stock Lots -->
+        <record id="stock_lot_ring_001" model="stock.lot">
+            <field name="name">RING-2024-001</field>
+            <field name="product_id" ref="product_product_gold_ring"/>
+            <field name="company_id" eval="False"/>
+            <field name="is_jewelry_scrap" eval="False"/>
+        </record>
+
+        <record id="stock_lot_bracelet_001" model="stock.lot">
+            <field name="name">BRACELET-2024-001</field>
+            <field name="product_id" ref="product_product_silver_bracelet"/>
+            <field name="company_id" eval="False"/>
+            <field name="is_jewelry_scrap" eval="False"/>
+        </record>
+
+        <record id="stock_lot_necklace_001" model="stock.lot">
+            <field name="name">NECKLACE-2024-001</field>
+            <field name="product_id" ref="product_product_platinum_necklace"/>
+            <field name="company_id" eval="False"/>
+            <field name="is_jewelry_scrap" eval="False"/>
+        </record>
+
+        <!-- Demo Trace Assets -->
+        <record id="jwl_trace_asset_ring_001" model="jwl.trace.asset">
+            <field name="piece_serial">RING-2024-001</field>
+            <field name="product_id" ref="product_product_gold_ring"/>
+            <field name="lot_id" ref="stock_lot_ring_001"/>
+            <field name="token_name">RING2024001</field>
+            <field name="token_ref">winter_token_ref_ring_001</field>
+            <field name="input_scrap_lot_ids" eval="[(6, 0, [ref('stock_lot_scrap_gold_001')])]"/>
+        </record>
+
+        <record id="jwl_trace_asset_bracelet_001" model="jwl.trace.asset">
+            <field name="piece_serial">BRACELET-2024-001</field>
+            <field name="product_id" ref="product_product_silver_bracelet"/>
+            <field name="lot_id" ref="stock_lot_bracelet_001"/>
+            <field name="token_name">BRACELET2024001</field>
+            <field name="token_ref">winter_token_ref_bracelet_001</field>
+            <field name="input_scrap_lot_ids" eval="[(6, 0, [ref('stock_lot_scrap_silver_001')])]"/>
+        </record>
+
+        <record id="jwl_trace_asset_necklace_001" model="jwl.trace.asset">
+            <field name="piece_serial">NECKLACE-2024-001</field>
+            <field name="product_id" ref="product_product_platinum_necklace"/>
+            <field name="lot_id" ref="stock_lot_necklace_001"/>
+            <field name="token_name">NECKLACE2024001</field>
+            <field name="token_ref">winter_token_ref_necklace_001</field>
+            <field name="input_scrap_lot_ids" eval="[(6, 0, [ref('stock_lot_scrap_platinum_001')])]"/>
+        </record>
+
+        <!-- Demo Assay Reports -->
+        <record id="jwl_assay_report_ring_001" model="jwl.assay.report">
+            <field name="report_number">ASR/2024/0001</field>
+            <field name="piece_asset_id" ref="jwl_trace_asset_ring_001"/>
+            <field name="status">passed</field>
+            <field name="assay_date">2024-01-15</field>
+            <field name="hallmark_code">18K</field>
+            <field name="purity_result">Gold content: 75% (18K), Remaining: 25% alloy (copper, silver)</field>
+        </record>
+
+        <record id="jwl_assay_report_bracelet_001" model="jwl.assay.report">
+            <field name="report_number">ASR/2024/0002</field>
+            <field name="piece_asset_id" ref="jwl_trace_asset_bracelet_001"/>
+            <field name="status">passed</field>
+            <field name="assay_date">2024-01-20</field>
+            <field name="hallmark_code">925</field>
+            <field name="purity_result">Silver content: 92.5%, Remaining: 7.5% alloy (copper)</field>
+        </record>
+
+        <record id="jwl_assay_report_necklace_001" model="jwl.assay.report">
+            <field name="report_number">ASR/2024/0003</field>
+            <field name="piece_asset_id" ref="jwl_trace_asset_necklace_001"/>
+            <field name="status">passed</field>
+            <field name="assay_date">2024-01-25</field>
+            <field name="hallmark_code">PT950</field>
+            <field name="purity_result">Platinum content: 95%, Remaining: 5% alloy (iridium, ruthenium)</field>
+        </record>
+
+        <!-- Demo Trace Events (Blockchain Events) -->
+        <record id="jwl_trace_event_ring_object" model="jwl.trace.event">
+            <field name="event_type">OBJECT</field>
+            <field name="asset_id" ref="jwl_trace_asset_ring_001"/>
+            <field name="state">committed</field>
+            <field name="payload_json">{"name":"RING-2024-001","version":"1.0","creationDate":"2024-01-15T10:30:00Z","eventType":"OBJECT","eventId":"OBJ-RING-001","outputItems":[{"commodityRef":"winter_token_ref_ring_001","quantity":1,"unit":"piece"}]}</field>
+        </record>
+
+        <record id="jwl_trace_event_bracelet_object" model="jwl.trace.event">
+            <field name="event_type">OBJECT</field>
+            <field name="asset_id" ref="jwl_trace_asset_bracelet_001"/>
+            <field name="state">committed</field>
+            <field name="payload_json">{"name":"BRACELET-2024-001","version":"1.0","creationDate":"2024-01-20T14:15:00Z","eventType":"OBJECT","eventId":"OBJ-BRACELET-001","outputItems":[{"commodityRef":"winter_token_ref_bracelet_001","quantity":1,"unit":"piece"}]}</field>
+        </record>
+
+        <record id="jwl_trace_event_necklace_object" model="jwl.trace.event">
+            <field name="event_type">OBJECT</field>
+            <field name="asset_id" ref="jwl_trace_asset_necklace_001"/>
+            <field name="state">committed</field>
+            <field name="payload_json">{"name":"NECKLACE-2024-001","version":"1.0","creationDate":"2024-01-25T09:45:00Z","eventType":"OBJECT","eventId":"OBJ-NECKLACE-001","outputItems":[{"commodityRef":"winter_token_ref_necklace_001","quantity":1,"unit":"piece"}]}</field>
+        </record>
+
+        <!-- Demo Scrap Origins -->
+        <record id="jwl_trace_scrap_origin_gold_001" model="jwl.trace.scrap_origin">
+            <field name="lot_id" ref="stock_lot_scrap_gold_001"/>
+            <field name="origin_type">supplier</field>
+            <field name="reference_text">Supplier: Gold Refinery Co. Ltd.</field>
+            <field name="contributed_weight_grams" eval="25.5"/>
+        </record>
+
+        <record id="jwl_trace_scrap_origin_silver_001" model="jwl.trace.scrap_origin">
+            <field name="lot_id" ref="stock_lot_scrap_silver_001"/>
+            <field name="origin_type">recycled</field>
+            <field name="reference_text">Recycled from customer returns</field>
+            <field name="contributed_weight_grams" eval="18.2"/>
+        </record>
+
+        <record id="jwl_trace_scrap_origin_platinum_001" model="jwl.trace.scrap_origin">
+            <field name="lot_id" ref="stock_lot_scrap_platinum_001"/>
+            <field name="origin_type">supplier</field>
+            <field name="reference_text">Supplier: Platinum Metals Inc.</field>
+            <field name="contributed_weight_grams" eval="12.8"/>
+        </record>
+
+    </data>
+</odoo>

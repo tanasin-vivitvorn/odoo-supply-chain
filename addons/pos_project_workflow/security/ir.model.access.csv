@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pos_order_task_link,access.pos.order.task.link,point_of_sale.model_pos_order,base.group_user,1,1,1,0
+access_project_task_done_at,access.project.task.done_at,project.model_project_task,base.group_user,1,1,1,0

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- Extend product form with marketplace fields -->
+  <record id="view_product_template_marketplace" model="ir.ui.view">
+    <field name="name">product.template.marketplace</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_only_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Marketplace" name="marketplace">
+          <group>
+            <group string="Vendor">
+              <field name="marketplace_vendor_id"/>
+              <field name="marketplace_listed"/>
+              <field name="marketplace_sku"/>
+            </group>
+            <group string="Blockchain Traceability">
+              <field name="blockchain_confirmed_count" readonly="1"
+                     string="Confirmed On-chain Events"/>
+              <field name="latest_tx_hash" readonly="1"/>
+            </group>
+          </group>
+          <group string="Vendor Notes">
+            <field name="marketplace_notes" nolabel="1"/>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+</odoo>

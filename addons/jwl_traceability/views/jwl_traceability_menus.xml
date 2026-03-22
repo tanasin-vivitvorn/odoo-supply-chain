@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_jwl_traceability_root"
+              name="Jewelry Traceability"
+              sequence="100"/>
+
+    <menuitem id="menu_jwl_traceability_dashboard"
+              name="Dashboard"
+              parent="menu_jwl_traceability_root"
+              action="action_jwl_traceability_dashboard"
+              sequence="10"/>
+
+    <menuitem id="menu_jwl_traceability_assets"
+              name="Piece Assets"
+              parent="menu_jwl_traceability_root"
+              action="action_jwl_trace_asset"
+              sequence="20"/>
+
+    <menuitem id="menu_jwl_traceability_scrap_lots"
+              name="Scrap Lots"
+              parent="menu_jwl_traceability_root"
+              action="action_stock_lot_scrap"
+              sequence="30"/>
+
+    <menuitem id="menu_jwl_traceability_assay"
+              name="Assay Reports"
+              parent="menu_jwl_traceability_root"
+              action="action_jwl_assay_report"
+              sequence="40"/>
+
+    <menuitem id="menu_jwl_traceability_events"
+              name="Blockchain Events"
+              parent="menu_jwl_traceability_root"
+              action="action_jwl_trace_event"
+              sequence="50"/>
+
+    <menuitem id="menu_jwl_traceability_routing"
+              name="Routing Templates"
+              parent="menu_jwl_traceability_root"
+              action="action_jwl_routing_template"
+              sequence="60"/>
+
+    <menuitem id="menu_jwl_traceability_config"
+              name="Configuration"
+              parent="menu_jwl_traceability_root"
+              action="action_jwl_winter_config_settings"
+              sequence="100"/>
+</odoo>
+

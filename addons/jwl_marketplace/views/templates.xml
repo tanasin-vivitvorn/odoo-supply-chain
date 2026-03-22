@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vendors List Page -->
+    <template id="vendors_list" name="Vendors List">
+        <t t-call="website.layout">
+            <t t-set="title">Vendors</t>
+            <div id="wrap" class="oe_structure oe_empty">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <h1>Our Vendors</h1>
+                            <p>Discover products from our trusted vendors</p>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <t t-foreach="vendors" t-as="vendor">
+                            <div class="col-md-4 col-lg-3 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title" t-out="vendor.name"/>
+                                        <p class="card-text" t-if="vendor.partner_id">
+                                            <t t-out="vendor.partner_id.name"/>
+                                        </p>
+                                        <a t-attf-href="/vendor/{{vendor.id}}" class="btn btn-primary btn-sm">
+                                            View Products
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <t t-if="not vendors">
+                        <div class="row">
+                            <div class="col-12">
+                                <p class="text-muted">No vendors available at the moment.</p>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Vendor Page -->
+    <template id="vendor_page" name="Vendor Page">
+        <t t-call="website.layout">
+            <t t-set="title" t-out="vendor.name"/>
+            <div id="wrap" class="oe_structure oe_empty">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <h1 t-out="vendor.name"/>
+                            <p t-if="vendor.partner_id" t-out="vendor.partner_id.name"/>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <t t-foreach="products" t-as="product">
+                            <div class="col-md-4 col-lg-3 mb-4">
+                                <div class="card h-100">
+                                    <a t-attf-href="/shop/product/{{product.id}}">
+                                        <img t-attf-src="/web/image/product.template/{{product.id}}/image_128" 
+                                             class="card-img-top" 
+                                             alt="Product Image"
+                                             style="height: 200px; object-fit: cover;"/>
+                                    </a>
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <a t-attf-href="/shop/product/{{product.id}}" t-out="product.name"/>
+                                        </h5>
+                                        <p class="card-text" t-if="product.list_price">
+                                            <strong t-out="formatLang(product.list_price, currency_obj=request.website.currency_id)"/>
+                                        </p>
+                                        <a t-attf-href="/shop/product/{{product.id}}" class="btn btn-primary btn-sm">
+                                            View Details
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <t t-if="not products">
+                        <div class="row">
+                            <div class="col-12">
+                                <p class="text-muted">No products available from this vendor at the moment.</p>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Vendor Products Page - Inherit from shop products template -->
+    <template id="vendor_products_page" inherit_id="website_sale.products" name="Vendor Products">
+        <!-- Override additional_title to show vendor name -->
+        <xpath expr="//t[@t-set='additional_title']" position="replace">
+            <t t-set="additional_title" t-value="vendor.name if vendor else category.name"/>
+        </xpath>
+        
+        <!-- Override title to show vendor name instead of category -->
+        <xpath expr="//h1[@t-if='category or search']" position="replace">
+            <h1
+                t-if="vendor or category or search"
+                t-attf-class="o_wsale_category_title d-flex gap-1 align-items-center mb-0 lh-lg {{search and bool(category) and 'mb-2'}} {{search and 'o_wsale_category_title_is_search base-fs font-sans-serif' or 'fs-3'}}"
+            >
+                <t t-if="vendor and not search">
+                    <span t-out="vendor.name"/>
+                </t>
+                <t t-elif="search and category">
+                    <span class="text-muted">Searching</span>
+                    <span class="badge text-bg-info fw-normal base-fs">
+                        <t t-out="search"/>
+                        <a
+                            title="Clear search for this category"
+                            t-att-href="keep(search=0)"
+                            class="link-info"
+                        >
+                            <i class="oi oi-close" role="img"/>
+                        </a>
+                    </span>
+                    <span class="text-muted">in</span>
+                    <span class="badge text-bg-primary fw-normal base-fs">
+                        <t t-out="category.name"/>
+                        <a
+                            title="Search globally"
+                            t-att-href="keep(shop_path, search=search)"
+                        >
+                            <i class="oi oi-close" role="img"/>
+                        </a>
+                    </span>
+                </t>
+                <span t-elif="search">
+                    <span class="text-muted">Search results for </span>'<strong t-out="search"/>' <small t-if="search_count" class="text-muted"> (<t t-out="search_count"/>)</small>
+                </span>
+                <t t-elif="category">
+                    <span t-field="category.name"/>
+                </t>
+            </h1>
+        </xpath>
+        
+        <!-- Hide shop title when showing vendor -->
+        <xpath expr="//h1[@class='o_wsale_shop_title h4-fs']" position="attributes">
+            <attribute name="t-if">not vendor and not category and not search</attribute>
+        </xpath>
+    </template>
+
+    <!-- Product Detail Page - Add Vendor Link -->
+    <template id="product_title_vendor_link" inherit_id="website_sale.product_title" name="Product Title with Vendor Link">
+        <!-- Add vendor link after product title -->
+        <xpath expr="//h1[@t-field='product.name']" position="after">
+            <div t-if="product.vendor_id and product.vendor_id.state == 'approved' and product.vendor_id.website_published" class="mb-2">
+                <small class="text-muted">
+                    <i class="fa fa-store me-1" role="img" aria-label="Vendor"/>
+                    <span class="text-muted">Sold by </span>
+                    <a t-attf-href="/vendor/{{product.vendor_id.id}}" class="text-decoration-none" t-out="product.vendor_id.name"/>
+                </small>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Product Card - Add Vendor Link -->
+    <template id="product_card_vendor_link" inherit_id="website_sale.products_item" name="Product Card with Vendor Link">
+        <!-- Add vendor link after product name in card -->
+        <xpath expr="//h2[@class='o_wsale_products_item_title text-break']" position="after">
+            <div t-if="product.vendor_id and product.vendor_id.state == 'approved' and product.vendor_id.website_published" class="mb-1">
+                <small class="text-muted">
+                    <i class="fa fa-store me-1" role="img" aria-label="Vendor"/>
+                    <a t-attf-href="/vendor/{{product.vendor_id.id}}" class="text-decoration-none text-muted" t-out="product.vendor_id.name"/>
+                </small>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Add Vendors Link to Website Footer/Menu (Optional) -->
+    <!-- Note: This template is disabled by default. To enable, set active="True" and ensure the footer template structure matches. -->
+    <template id="website_footer_inherit_vendors_link" inherit_id="website.footer_custom" active="False">
+        <xpath expr="//div[@class='row']" position="inside">
+            <div class="col-lg-2 pt24 pb24">
+                <h5>Vendors</h5>
+                <ul class="list-unstyled">
+                    <li><a href="/vendors">All Vendors</a></li>
+                </ul>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>
+

@@ -1,0 +1,40 @@
+<odoo>
+  <record id="view_ml_loyalty_tree" model="ir.ui.view">
+    <field name="name">ml.loyalty.ledger.tree</field>
+    <field name="model">ml.loyalty.ledger</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="partner_id"/>
+        <field name="direction"/>
+        <field name="points"/>
+        <field name="related_ref"/>
+        <field name="expiry_at"/>
+        <field name="create_date"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_ml_loyalty_form" model="ir.ui.view">
+    <field name="name">ml.loyalty.ledger.form</field>
+    <field name="model">ml.loyalty.ledger</field>
+    <field name="arch" type="xml">
+      <form string="Loyalty Ledger">
+        <sheet>
+          <group>
+            <field name="partner_id"/>
+            <field name="direction"/>
+            <field name="points"/>
+            <field name="related_ref"/>
+            <field name="expiry_at"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_ml_loyalty" model="ir.actions.act_window">
+    <field name="name">Loyalty Ledger</field>
+    <field name="res_model">ml.loyalty.ledger</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+</odoo>

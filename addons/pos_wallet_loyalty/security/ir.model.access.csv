@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ml_wallet,access_ml_wallet,model_ml_wallet,base.group_user,1,1,1,1
+access_ml_wallet_txn,access_ml_wallet_txn,model_ml_wallet_txn,base.group_user,1,0,0,0
+access_ml_loyalty_ledger,access_ml_loyalty_ledger,model_ml_loyalty_ledger,base.group_user,1,1,1,0
+access_ml_reward,access_ml_reward,model_ml_reward,base.group_user,1,1,1,1
+access_ml_reward_item_map,access_ml_reward_item_map,model_ml_reward_item_map,base.group_user,1,1,1,1

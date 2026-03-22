@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit product template form to add vendor field -->
+    <record id="product_template_form_view_inherit_jwl_marketplace" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.jwl.marketplace</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="vendor_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="vendor_state" invisible="1"/>
+                <field name="is_marketplace_product" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='sale_ok']" position="before">
+                <field name="vendor_id" invisible="1" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit product template tree to add vendor field -->
+    <record id="product_template_tree_view_inherit_jwl_marketplace" model="ir.ui.view">
+        <field name="name">product.template.tree.inherit.jwl.marketplace</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='list_price']" position="after">
+                <field name="vendor_id" optional="show"/>
+                <field name="vendor_state" optional="hide" widget="badge"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit product template search to add vendor filter -->
+    <record id="product_template_search_view_inherit_jwl_marketplace" model="ir.ui.view">
+        <field name="name">product.template.search.inherit.jwl.marketplace</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_to_sell']" position="after">
+                <filter string="Marketplace Products" name="marketplace_products" domain="[('is_marketplace_product', '=', True)]"/>
+                <separator/>
+                <filter string="Approved Vendors" name="approved_vendors" domain="[('vendor_state', '=', 'approved')]"/>
+            </xpath>
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="vendor_id"/>
+                <field name="vendor_state"/>
+            </xpath>
+            <filter name="group_by_categ_id" position="after">
+                <filter string="Vendor" name="group_vendor" domain="[]" context="{'group_by': 'vendor_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+</odoo>
+

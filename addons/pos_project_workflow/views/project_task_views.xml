@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Completed Tasks: use LIST view -->
+    <record id="view_task_list_done" model="ir.ui.view">
+        <field name="name">project.task.list.done</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <list string="Completed Laundry Jobs">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="stage_id"/>
+                <field name="pos_order_id"/>
+                <field name="user_ids"/>
+                <field name="done_at"/>
+                <field name="write_date"/>
+            </list>
+        </field>
+    </record>
+</odoo>

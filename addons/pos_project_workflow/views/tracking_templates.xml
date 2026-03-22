@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="tracking_page" name="POS Workflow Tracking (Decorated)">
+    <t t-call="web.layout">
+      <t t-set="STAGES" t-value="['งาน','ซัก','อบ','รีด','พับ','เสร็จ']"/>
+      <t t-set="curStage" t-value="stage or ''"/>
+      <t t-set="curIndex" t-value="STAGES.index(curStage) if curStage in STAGES else -1"/>
+
+      <div class="poswf-wrap">
+        <div class="poswf-card">
+          <div class="poswf-header">
+            <div class="poswf-title">Order Tracking</div>
+            <t t-set="badgeClass"
+               t-value="'done' if curStage == 'เสร็จ' else ('inprog' if curIndex &gt;= 0 else 'none')"/>
+            <div class="poswf-badge" t-attf-class="poswf-badge {{ badgeClass }}">
+              <t t-esc="curStage or 'N/A'"/>
+            </div>
+          </div>
+
+          <t t-if="order">
+            <!-- Order Meta -->
+            <div class="poswf-grid">
+              <div class="poswf-meta">
+                <div class="poswf-kv"><span>Order</span><strong t-esc="order.name"/></div>
+                <div class="poswf-kv"><span>Customer</span><strong t-esc="order.partner_id.display_name or '-'"/></div>
+                <div class="poswf-kv"><span>Project</span><strong t-esc="(task and task.project_id.name) or '-'"/></div>
+                <div class="poswf-kv"><span>Updated</span><strong t-esc="(task and task.write_date) or (order.write_date)"/></div>
+              </div>
+              <div class="poswf-qrbox">
+                <img t-att-src="'/poswf/qr/' + order.name" alt="QR" />
+                <div class="poswf-qr-caption">
+                  <span>/poswf/track/</span><b t-esc="order.name"/>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="poswf-steps">
+                <!-- บังคับให้ curIndex เป็นตัวเลขเสมอ -->
+                <t t-set="safeCur" t-value="(STAGES.index(curStage) if (curStage and curStage in STAGES) else -1)"/>
+
+                <t t-foreach="STAGES" t-as="s" t-foreach-index="i">
+                    <!-- coerce index เป็นตัวเลข -->
+                    <t t-set="idx" t-value="(i if i is not None else -1)"/>
+
+                    <!-- flag ที่ไม่เปรียบเทียบ None -->
+                    <t t-set="is_active"  t-value="(idx &gt;= 0) and (safeCur &gt;= 0) and (idx &lt;= safeCur)"/>
+                    <t t-set="is_current" t-value="(idx &gt;= 0) and (safeCur &gt;= 0) and (idx == safeCur)"/>
+
+                    <div t-attf-class="poswf-step {{ 'active' if is_active else '' }} {{ 'current' if is_current else '' }}">
+                    <div class="poswf-dot"/>
+                    <div class="poswf-label" t-esc="s"/>
+                    </div>
+                </t>
+            </div>
+            <!-- Task summary -->
+            <t t-if="task">
+              <div class="poswf-section">
+                <div class="poswf-section-title">Task Summary</div>
+                <div class="poswf-kv"><span>Task</span><strong t-esc="task.name"/></div>
+                <div class="poswf-kv"><span>Stage</span><strong t-esc="task.stage_id.name"/></div>
+                <div class="poswf-kv">
+                
+                </div>
+                <t t-if="task.done_at">
+                  <div class="poswf-kv"><span>Finished At</span><strong t-esc="task.done_at"/></div>
+                </t>
+              </div>
+            </t>
+            <t t-else="">
+              <div class="poswf-empty">No task is linked to this order yet.</div>
+            </t>
+
+          </t>
+          <t t-if="not order">
+            <div class="poswf-empty">Order not found.</div>
+          </t>
+        </div>
+      </div>
+
+      <!-- Minimal CSS -->
+      <style>
+        .poswf-wrap{max-width:960px;margin:24px auto;padding:0 16px;}
+        .poswf-card{background:#fff;border:1px solid #e7e7e7;border-radius:14px;padding:20px 20px 24px;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+        .poswf-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+        .poswf-title{font-size:22px;font-weight:700;letter-spacing:.2px}
+        .poswf-badge{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid transparent}
+        .poswf-badge.inprog{background:#fff7e6;color:#ad6800;border-color:#ffd591}
+        .poswf-badge.done{background:#f6ffed;color:#237804;border-color:#b7eb8f}
+        .poswf-badge.none{background:#f5f5f5;color:#595959;border-color:#d9d9d9}
+        .poswf-grid{display:grid;grid-template-columns:1fr 160px;gap:12px;align-items:center}
+        .poswf-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+        .poswf-kv{display:flex;align-items:center;justify-content:space-between;background:#fafafa;border:1px solid #f0f0f0;border-radius:10px;padding:10px 12px}
+        .poswf-kv span{color:#6b7280}
+        .poswf-qrbox{text-align:center}
+        .poswf-qrbox img{width:140px;height:140px;border-radius:12px;border:1px solid #eee}
+        .poswf-qr-caption{font-size:12px;color:#666;margin-top:4px;word-break:break-all}
+        .poswf-steps{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0 6px}
+        .poswf-step{position:relative;text-align:center}
+        .poswf-step .poswf-dot{width:14px;height:14px;border-radius:50%;margin:0 auto 6px;background:#e5e7eb;border:2px solid #d1d5db}
+        .poswf-step.active .poswf-dot{background:#3b82f6;border-color:#93c5fd}
+        .poswf-step.current .poswf-dot{background:#22c55e;border-color:#86efac}
+        .poswf-step .poswf-label{font-size:12px;color:#374151;white-space:nowrap}
+        .poswf-section{margin-top:12px;padding-top:8px;border-top:1px dashed #eee}
+        .poswf-section-title{font-weight:700;margin-bottom:8px}
+        .poswf-empty{padding:16px;background:#fff1f0;border:1px solid #ffccc7;border-radius:10px;color:#8c1d14;margin-top:8px}
+        @media (max-width:640px){
+          .poswf-grid{grid-template-columns:1fr}
+          .poswf-meta{grid-template-columns:1fr}
+        }
+      </style>
+    </t>
+  </template>
+</odoo>

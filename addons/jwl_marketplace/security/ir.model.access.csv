@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_jwl_marketplace_vendor_manager,jwl.marketplace.vendor Manager,model_jwl_marketplace_vendor,group_marketplace_manager,1,1,1,1
+access_jwl_marketplace_vendor_vendor,jwl.marketplace.vendor Vendor,model_jwl_marketplace_vendor,group_marketplace_vendor,1,0,0,0
+access_jwl_marketplace_vendor_public,jwl.marketplace.vendor Public,model_jwl_marketplace_vendor,base.group_public,1,0,0,0
+access_jwl_marketplace_commission_line_manager,jwl.marketplace.commission.line Manager,model_jwl_marketplace_commission_line,group_marketplace_manager,1,1,1,1
+access_jwl_marketplace_commission_line_vendor,jwl.marketplace.commission.line Vendor,model_jwl_marketplace_commission_line,group_marketplace_vendor,1,0,0,0
+

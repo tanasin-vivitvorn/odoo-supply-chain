@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="jwl_routing_template_default" model="jwl.routing.template">
+            <field name="name">Standard Jewelry Routing</field>
+            <field name="compliance_version">1.0</field>
+            <field name="operation_ids" eval="[
+                (0, 0, {'name': 'Material Declaration', 'sequence': 10, 'locked': True}),
+                (0, 0, {'name': 'Melting / Alloying', 'sequence': 20, 'locked': True}),
+                (0, 0, {'name': 'Serialization', 'sequence': 30, 'locked': True}),
+                (0, 0, {'name': 'Assay / Hallmark', 'sequence': 40, 'locked': True}),
+                (0, 0, {'name': 'Custody Transfer', 'sequence': 50, 'locked': True}),
+                (0, 0, {'name': 'Sale', 'sequence': 60, 'locked': True}),
+            ]"/>
+        </record>
+    </data>
+</odoo>
+

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- List View -->
+  <record id="view_blockchain_event_list" model="ir.ui.view">
+    <field name="name">blockchain.event.list</field>
+    <field name="model">blockchain.event</field>
+    <field name="arch" type="xml">
+      <list string="Blockchain Events"
+            decoration-success="state=='confirmed'"
+            decoration-warning="state=='submitted'"
+            decoration-danger="state=='failed'"
+            decoration-muted="state=='pending'">
+        <field name="name"/>
+        <field name="trigger"/>
+        <field name="event_type"/>
+        <field name="res_name"/>
+        <field name="res_model"/>
+        <field name="ipfs_cid" optional="show"/>
+        <field name="cardano_tx_hash" optional="show"/>
+        <field name="state" widget="badge"
+               decoration-success="state=='confirmed'"
+               decoration-warning="state in ('submitted','pending')"
+               decoration-danger="state=='failed'"/>
+        <field name="retry_count" optional="hide"/>
+        <field name="confirmed_at" optional="show"/>
+        <field name="create_date"/>
+        <button name="action_retry" type="object" string="Retry"
+                icon="fa-refresh"
+                invisible="state not in ('failed','pending')"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Form View -->
+  <record id="view_blockchain_event_form" model="ir.ui.view">
+    <field name="name">blockchain.event.form</field>
+    <field name="model">blockchain.event</field>
+    <field name="arch" type="xml">
+      <form string="Blockchain Event">
+        <header>
+          <button name="action_send_to_middleware" type="object"
+                  string="Send to Middleware" class="oe_highlight"
+                  invisible="state == 'confirmed'"/>
+          <button name="action_retry" type="object" string="Retry"
+                  invisible="state != 'failed'"/>
+          <button name="action_mark_confirmed" type="object" string="Mark Confirmed"
+                  invisible="state == 'confirmed'"/>
+          <field name="state" widget="statusbar"
+                 statusbar_visible="pending,submitted,confirmed"/>
+        </header>
+        <sheet>
+          <div class="oe_title">
+            <h1><field name="name" readonly="1"/></h1>
+          </div>
+          <group>
+            <group string="Event Classification">
+              <field name="event_type"/>
+              <field name="trigger"/>
+              <field name="create_date" readonly="1"/>
+              <field name="confirmed_at" readonly="1" invisible="not confirmed_at"/>
+            </group>
+            <group string="Source Record">
+              <field name="res_model"/>
+              <field name="res_id"/>
+              <field name="res_name"/>
+              <field name="purchase_id"   invisible="not purchase_id"/>
+              <field name="sale_id"       invisible="not sale_id"/>
+              <field name="picking_id"    invisible="not picking_id"/>
+              <field name="invoice_id"    invisible="not invoice_id"/>
+              <field name="production_id" invisible="not production_id"/>
+            </group>
+          </group>
+          <group string="Blockchain Results">
+            <group>
+              <field name="ipfs_cid" readonly="1"/>
+              <field name="ipfs_url" readonly="1" widget="url" invisible="not ipfs_url"/>
+            </group>
+            <group>
+              <field name="cardano_tx_hash" readonly="1"/>
+              <field name="cardano_asset_id" readonly="1"/>
+              <field name="cardano_network" readonly="1"/>
+            </group>
+          </group>
+          <group string="Error / Retry" invisible="state != 'failed'">
+            <field name="retry_count" readonly="1"/>
+            <field name="error_message" readonly="1"/>
+          </group>
+          <notebook>
+            <page string="Event Payload (JSON)">
+              <field name="payload_json" readonly="1"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Search View -->
+  <record id="view_blockchain_event_search" model="ir.ui.view">
+    <field name="name">blockchain.event.search</field>
+    <field name="model">blockchain.event</field>
+    <field name="arch" type="xml">
+      <search string="Search Blockchain Events">
+        <field name="name"/>
+        <field name="res_name"/>
+        <field name="cardano_tx_hash"/>
+        <filter string="Pending"   name="pending"   domain="[('state','=','pending')]"/>
+        <filter string="Submitted" name="submitted" domain="[('state','=','submitted')]"/>
+        <filter string="Confirmed" name="confirmed" domain="[('state','=','confirmed')]"/>
+        <filter string="Failed"    name="failed"    domain="[('state','=','failed')]"/>
+        <filter string="Minting"    name="minting"    domain="[('event_type','=','minting')]"/>
+        <filter string="Recreation" name="recreation" domain="[('event_type','=','recreation')]"/>
+        <filter string="Spending"   name="spending"   domain="[('event_type','=','spending')]"/>
+      </search>
+    </field>
+  </record>
+
+  <!-- Action -->
+  <record id="action_blockchain_event" model="ir.actions.act_window">
+    <field name="name">Blockchain Events</field>
+    <field name="res_model">blockchain.event</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">No blockchain events yet</p>
+      <p>Events are automatically created when supply chain operations
+         are confirmed in Odoo.</p>
+    </field>
+  </record>
+
+</odoo>

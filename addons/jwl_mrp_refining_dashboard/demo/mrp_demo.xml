@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+  <!-- Manufacturing Order (minimal demo) -->
+  <record id="mrp_production_demo_refining" model="mrp.production">
+    <field name="name">MO/DEMO/000123 - Silver Ring (Size 58)</field>
+    <field name="state">draft</field>
+
+    <!-- You MUST set these to valid IDs in your DB -->
+    <!-- Option 1: reference existing demo product/uom if present -->
+    <!-- Option 2: create your own demo product records in another demo file -->
+    <!--
+    <field name="product_id" ref="product.product_product_4"/>
+    <field name="product_qty">1.0</field>
+    <field name="product_uom_id" ref="uom.product_uom_unit"/>
+    -->
+  </record>
+
+  <!-- Work Orders (linked to MO) -->
+  <record id="wo_scrap_demo" model="mrp.workorder">
+    <field name="name">WO/DEMO/000456 - Scrap</field>
+    <field name="production_id" ref="mrp_production_demo_refining"/>
+    <field name="state">done</field>
+    <!-- set a valid workcenter -->
+    <!-- <field name="workcenter_id" ref="mrp.mrp_workcenter_1"/> -->
+    <field name="x_input_qty">1000</field>
+    <field name="x_output_qty">980</field>
+    <field name="x_purity_pct">70</field>
+    <field name="x_defect_cause">impurities</field>
+  </record>
+
+  <record id="wo_refining_demo" model="mrp.workorder">
+    <field name="name">WO/DEMO/000457 - Refining</field>
+    <field name="production_id" ref="mrp_production_demo_refining"/>
+    <field name="state">done</field>
+    <!-- <field name="workcenter_id" ref="mrp.mrp_workcenter_1"/> -->
+    <field name="x_input_qty">980</field>
+    <field name="x_output_qty">960</field>
+    <field name="x_purity_pct">85</field>
+    <field name="x_defect_cause">temp</field>
+  </record>
+
+  <record id="wo_granulation_demo" model="mrp.workorder">
+    <field name="name">WO/DEMO/000458 - Granulation</field>
+    <field name="production_id" ref="mrp_production_demo_refining"/>
+    <field name="state">ready</field>
+    <field name="x_input_qty">960</field>
+    <field name="x_output_qty">945</field>
+    <field name="x_purity_pct">92</field>
+    <field name="x_defect_cause">human</field>
+  </record>
+
+  <record id="wo_melting_demo" model="mrp.workorder">
+    <field name="name">WO/DEMO/000459 - Melting</field>
+    <field name="production_id" ref="mrp_production_demo_refining"/>
+    <field name="state">waiting</field>
+    <field name="x_input_qty">945</field>
+    <field name="x_output_qty">940</field>
+    <field name="x_purity_pct">99</field>
+    <field name="x_defect_cause">equip</field>
+  </record>
+
+  <record id="wo_casting_demo" model="mrp.workorder">
+    <field name="name">WO/DEMO/000460 - Casting</field>
+    <field name="production_id" ref="mrp_production_demo_refining"/>
+    <field name="state">pending</field>
+    <field name="x_input_qty">940</field>
+    <field name="x_output_qty">935</field>
+    <field name="x_purity_pct">99</field>
+    <field name="x_defect_cause">impurities</field>
+  </record>
+
+  <record id="wo_shipping_demo" model="mrp.workorder">
+    <field name="name">WO/DEMO/000461 - Shipping</field>
+    <field name="production_id" ref="mrp_production_demo_refining"/>
+    <field name="state">pending</field>
+    <field name="x_input_qty">935</field>
+    <field name="x_output_qty">935</field>
+    <field name="x_purity_pct">99</field>
+    <field name="x_defect_cause">temp</field>
+  </record>
+
+</odoo>

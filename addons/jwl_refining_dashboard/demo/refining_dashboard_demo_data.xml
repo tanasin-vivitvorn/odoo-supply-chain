@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Create demo material type (Silver) -->
+        <record id="demo_material_silver" model="product.category">
+            <field name="name">Silver</field>
+            <field name="parent_id" eval="False"/>
+        </record>
+
+        <!-- Create demo supplier -->
+        <record id="demo_supplier_silver_mine" model="res.partner">
+            <field name="name">Silver Mine Co.</field>
+            <field name="supplier_rank">1</field>
+            <field name="is_company">True</field>
+        </record>
+
+        <!-- Create demo product for manufacturing -->
+        <record id="demo_product_silver_refined" model="product.template">
+            <field name="name">Refined Silver</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="demo_material_silver"/>
+            <field name="uom_id" ref="uom.product_uom_kgm"/>
+            <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        </record>
+
+        <!-- Create demo manufacturing orders (batches) -->
+        <record id="demo_mo_batch_001" model="mrp.production">
+            <field name="name">MO/2024/001</field>
+            <field name="product_id" ref="demo_product_silver_refined"/>
+            <field name="product_qty">1000</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+            <field name="state">done</field>
+        </record>
+
+        <record id="demo_mo_batch_002" model="mrp.production">
+            <field name="name">MO/2024/002</field>
+            <field name="product_id" ref="demo_product_silver_refined"/>
+            <field name="product_qty">800</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+            <field name="state">done</field>
+        </record>
+
+        <record id="demo_mo_batch_003" model="mrp.production">
+            <field name="name">MO/2024/003</field>
+            <field name="product_id" ref="demo_product_silver_refined"/>
+            <field name="product_qty">1200</field>
+            <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+            <field name="state">done</field>
+        </record>
+
+        <!-- Demo metric lines for batch 001 -->
+        <record id="demo_metric_001_scrap" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_001"/>
+            <field name="sequence">10</field>
+            <field name="step_code">scrap</field>
+            <field name="input_qty_kg">1000</field>
+            <field name="output_qty_kg">980</field>
+            <field name="purity_pct">70</field>
+            <field name="date">2024-01-15</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_001_refining" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_001"/>
+            <field name="sequence">20</field>
+            <field name="step_code">refining</field>
+            <field name="input_qty_kg">980</field>
+            <field name="output_qty_kg">950</field>
+            <field name="purity_pct">85</field>
+            <field name="defect_cause">impurities</field>
+            <field name="defect_qty_kg">20</field>
+            <field name="date">2024-01-16</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_001_granulation" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_001"/>
+            <field name="sequence">30</field>
+            <field name="step_code">granulation</field>
+            <field name="input_qty_kg">950</field>
+            <field name="output_qty_kg">945</field>
+            <field name="purity_pct">92</field>
+            <field name="defect_cause">temp</field>
+            <field name="defect_qty_kg">5</field>
+            <field name="date">2024-01-17</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_001_melting" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_001"/>
+            <field name="sequence">40</field>
+            <field name="step_code">melting</field>
+            <field name="input_qty_kg">945</field>
+            <field name="output_qty_kg">940</field>
+            <field name="purity_pct">99</field>
+            <field name="defect_cause">human</field>
+            <field name="defect_qty_kg">3</field>
+            <field name="date">2024-01-18</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_001_casting" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_001"/>
+            <field name="sequence">50</field>
+            <field name="step_code">casting</field>
+            <field name="input_qty_kg">940</field>
+            <field name="output_qty_kg">935</field>
+            <field name="purity_pct">99</field>
+            <field name="defect_cause">equip</field>
+            <field name="defect_qty_kg">2</field>
+            <field name="date">2024-01-19</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_001_shipping" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_001"/>
+            <field name="sequence">60</field>
+            <field name="step_code">shipping</field>
+            <field name="input_qty_kg">935</field>
+            <field name="output_qty_kg">930</field>
+            <field name="purity_pct">99</field>
+            <field name="date">2024-01-20</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <!-- Demo metric lines for batch 002 (different dates for trend) -->
+        <record id="demo_metric_002_scrap" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_002"/>
+            <field name="sequence">10</field>
+            <field name="step_code">scrap</field>
+            <field name="input_qty_kg">800</field>
+            <field name="output_qty_kg">784</field>
+            <field name="purity_pct">70</field>
+            <field name="date">2024-02-01</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_002_refining" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_002"/>
+            <field name="sequence">20</field>
+            <field name="step_code">refining</field>
+            <field name="input_qty_kg">784</field>
+            <field name="output_qty_kg">760</field>
+            <field name="purity_pct">85</field>
+            <field name="defect_cause">impurities</field>
+            <field name="defect_qty_kg">15</field>
+            <field name="date">2024-02-02</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_002_granulation" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_002"/>
+            <field name="sequence">30</field>
+            <field name="step_code">granulation</field>
+            <field name="input_qty_kg">760</field>
+            <field name="output_qty_kg">756</field>
+            <field name="purity_pct">92</field>
+            <field name="defect_cause">temp</field>
+            <field name="defect_qty_kg">4</field>
+            <field name="date">2024-02-03</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_002_melting" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_002"/>
+            <field name="sequence">40</field>
+            <field name="step_code">melting</field>
+            <field name="input_qty_kg">756</field>
+            <field name="output_qty_kg">752</field>
+            <field name="purity_pct">99</field>
+            <field name="defect_cause">human</field>
+            <field name="defect_qty_kg">2</field>
+            <field name="date">2024-02-04</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_002_casting" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_002"/>
+            <field name="sequence">50</field>
+            <field name="step_code">casting</field>
+            <field name="input_qty_kg">752</field>
+            <field name="output_qty_kg">748</field>
+            <field name="purity_pct">99</field>
+            <field name="defect_cause">equip</field>
+            <field name="defect_qty_kg">1</field>
+            <field name="date">2024-02-05</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_002_shipping" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_002"/>
+            <field name="sequence">60</field>
+            <field name="step_code">shipping</field>
+            <field name="input_qty_kg">748</field>
+            <field name="output_qty_kg">744</field>
+            <field name="purity_pct">99</field>
+            <field name="date">2024-02-06</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <!-- Demo metric lines for batch 003 (more recent dates) -->
+        <record id="demo_metric_003_scrap" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_003"/>
+            <field name="sequence">10</field>
+            <field name="step_code">scrap</field>
+            <field name="input_qty_kg">1200</field>
+            <field name="output_qty_kg">1176</field>
+            <field name="purity_pct">70</field>
+            <field name="date">2024-03-01</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_003_refining" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_003"/>
+            <field name="sequence">20</field>
+            <field name="step_code">refining</field>
+            <field name="input_qty_kg">1176</field>
+            <field name="output_qty_kg">1140</field>
+            <field name="purity_pct">85</field>
+            <field name="defect_cause">impurities</field>
+            <field name="defect_qty_kg">30</field>
+            <field name="date">2024-03-02</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_003_granulation" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_003"/>
+            <field name="sequence">30</field>
+            <field name="step_code">granulation</field>
+            <field name="input_qty_kg">1140</field>
+            <field name="output_qty_kg">1134</field>
+            <field name="purity_pct">92</field>
+            <field name="defect_cause">temp</field>
+            <field name="defect_qty_kg">6</field>
+            <field name="date">2024-03-03</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_003_melting" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_003"/>
+            <field name="sequence">40</field>
+            <field name="step_code">melting</field>
+            <field name="input_qty_kg">1134</field>
+            <field name="output_qty_kg">1128</field>
+            <field name="purity_pct">99</field>
+            <field name="defect_cause">human</field>
+            <field name="defect_qty_kg">4</field>
+            <field name="date">2024-03-04</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_003_casting" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_003"/>
+            <field name="sequence">50</field>
+            <field name="step_code">casting</field>
+            <field name="input_qty_kg">1128</field>
+            <field name="output_qty_kg">1122</field>
+            <field name="purity_pct">99</field>
+            <field name="defect_cause">equip</field>
+            <field name="defect_qty_kg">3</field>
+            <field name="date">2024-03-04</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+
+        <record id="demo_metric_003_shipping" model="jwl.refining.metric.line">
+            <field name="batch_id" ref="demo_mo_batch_003"/>
+            <field name="sequence">60</field>
+            <field name="step_code">shipping</field>
+            <field name="input_qty_kg">1122</field>
+            <field name="output_qty_kg">1116</field>
+            <field name="purity_pct">99</field>
+            <field name="date">2024-03-05</field>
+            <field name="material_type_id" ref="demo_material_silver"/>
+            <field name="supplier_id" ref="demo_supplier_silver_mine"/>
+        </record>
+    </data>
+</odoo>
+

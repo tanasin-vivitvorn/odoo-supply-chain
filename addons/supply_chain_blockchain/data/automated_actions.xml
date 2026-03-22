@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- Sequence for blockchain event names -->
+  <record id="seq_blockchain_event" model="ir.sequence">
+    <field name="name">Blockchain Event</field>
+    <field name="code">blockchain.event</field>
+    <field name="prefix">BCE/%(year)s/%(month)s/</field>
+    <field name="padding">5</field>
+    <field name="company_id" eval="False"/>
+  </record>
+
+  <!-- Retry failed/pending events every 5 minutes -->
+  <record id="ir_cron_retry_blockchain_events" model="ir.cron">
+    <field name="name">Blockchain: Retry Failed Events</field>
+    <field name="model_id" eval="ref('base.model_res_partner')"/>
+    <field name="state">code</field>
+    <field name="code">env['blockchain.event'].cron_retry_failed()</field>
+    <field name="interval_number">5</field>
+    <field name="interval_type">minutes</field>
+    <field name="active">True</field>
+  </record>
+
+  <!-- Poll Blockfrost for confirmations every 2 minutes -->
+  <record id="ir_cron_poll_confirmations" model="ir.cron">
+    <field name="name">Blockchain: Poll On-Chain Confirmations</field>
+    <field name="model_id" eval="ref('base.model_res_partner')"/>
+    <field name="state">code</field>
+    <field name="code">env['blockchain.event'].cron_poll_confirmations()</field>
+    <field name="interval_number">2</field>
+    <field name="interval_type">minutes</field>
+    <field name="active">True</field>
+  </record>
+
+</odoo>

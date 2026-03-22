@@ -1,0 +1,298 @@
+.jwl_refdash {
+    --accent: #f57c00;   // orange
+    --card-bg: #ffffff;
+    --panel-bg: #ffffff;
+    --border: rgba(0,0,0,0.12);
+    --muted: rgba(0,0,0,0.6);
+  
+    padding: 16px;
+    background: #fff;
+  
+    &__header {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+  
+    &__title {
+      font-weight: 700;
+      text-align: center;
+    }
+  
+    &__filters {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1fr 1fr auto;
+      gap: 10px;
+      padding: 10px;
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      margin-bottom: 12px;
+  
+      label {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 4px;
+        display: block;
+      }
+  
+      input {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+    }
+  
+    &__filter--btn {
+      display: flex;
+      align-items: end;
+    }
+  
+    &__kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+  
+    .jwl_kpi {
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      background: var(--card-bg);
+      padding: 10px 12px;
+  
+      &__label {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+      &__value {
+        font-size: 18px;
+        font-weight: 800;
+      }
+    }
+  
+    &__section {
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: var(--panel-bg);
+    }
+  
+    &__sectionTitle {
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+  
+    /* Process flow */
+    .jwl_flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+  
+      &__row {
+        width: min(520px, 100%);
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        gap: 14px;
+        align-items: center;
+        margin: 8px 0;
+      }
+  
+      &__node {
+        background: #1976d2;
+        color: #fff;
+        border-radius: 8px;
+        padding: 10px 12px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+      }
+  
+      &__icon {
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        background: rgba(255,255,255,0.15);
+        font-weight: 700;
+      }
+  
+      &__name {
+        font-weight: 800;
+      }
+  
+      &__meta {
+        font-size: 13px;
+        color: rgba(0,0,0,0.75);
+  
+        b { color: #000; }
+      }
+  
+      &__arrow {
+        color: rgba(0,0,0,0.55);
+        font-size: 18px;
+        margin: -2px 0 2px 0;
+      }
+    }
+  
+    /* Bar chart */
+    .jwl_barChart {
+      &__legend {
+        display: flex;
+        gap: 14px;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+  
+      .jwl_leg::before {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 6px;
+        vertical-align: middle;
+      }
+      .jwl_leg--eff::before { background: #6a5acd; }
+      .jwl_leg--pur::before { background: #3cb371; }
+  
+      &__grid {
+        height: 220px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+        align-items: end;
+        background: #fafafa;
+      }
+  
+      &__col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+  
+      &__bars {
+        width: 100%;
+        height: 160px;
+        display: flex;
+        gap: 6px;
+        align-items: end;
+        justify-content: center;
+      }
+  
+      .jwl_bar {
+        width: 22px;
+        border-radius: 6px 6px 0 0;
+      }
+      .jwl_bar--eff { background: #6a5acd; }
+      .jwl_bar--pur { background: #3cb371; }
+  
+      &__label {
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: capitalize;
+      }
+    }
+  
+    /* Bottom panels */
+    &__bottomRow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+  
+    &__panel {
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--panel-bg);
+    }
+  
+    /* Line SVG */
+    .jwl_lineSvg {
+      width: 100%;
+      height: 220px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    .jwl_axis { stroke: rgba(0,0,0,0.25); stroke-width: 1; }
+    .jwl_line { fill: none; stroke: #6a5acd; stroke-width: 2; }
+    .jwl_pt { fill: #6a5acd; }
+  
+    .jwl_lineLabels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  
+    /* Donut */
+    .jwl_donutWrap {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+  
+    .jwl_donut {
+      width: 200px;
+      height: 200px;
+      transform: rotate(-90deg);
+    }
+    .jwl_donut__bg {
+      fill: none;
+      stroke: rgba(0,0,0,0.08);
+      stroke-width: 8;
+    }
+    .jwl_donut__slice {
+      fill: none;
+      stroke-width: 8;
+      stroke-linecap: butt;
+    }
+    .jwl_donut__slice.s1 { stroke: #1e88e5; }
+    .jwl_donut__slice.s2 { stroke: #43a047; }
+    .jwl_donut__slice.s3 { stroke: #fdd835; }
+    .jwl_donut__slice.s4 { stroke: #fb8c00; }
+  
+    .jwl_donutLegend__item {
+      display: grid;
+      grid-template-columns: 14px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      padding: 4px 0;
+      color: rgba(0,0,0,0.75);
+    }
+    .jwl_dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .dot_0 { background: #1e88e5; }
+    .dot_1 { background: #43a047; }
+    .dot_2 { background: #fdd835; }
+    .dot_3 { background: #fb8c00; }
+  
+    .jwl_val {
+      font-weight: 800;
+      color: #000;
+    }
+  }
+  

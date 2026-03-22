@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Marketplace Menu -->
+    <menuitem id="menu_marketplace_root" 
+              name="Marketplace" 
+              web_icon="jwl_marketplace,static/description/icon.png"
+              sequence="60"/>
+
+    <!-- Admin/Manager Menus -->
+    <menuitem id="menu_marketplace_vendors" 
+              name="Vendors" 
+              parent="menu_marketplace_root"
+              action="action_jwl_marketplace_vendor"
+              sequence="10"/>
+
+    <menuitem id="menu_marketplace_commissions" 
+              name="Commission Lines" 
+              parent="menu_marketplace_root"
+              action="action_jwl_marketplace_commission_line"
+              sequence="20"/>
+
+    <!-- Vendor User Menus -->
+    <menuitem id="menu_vendor_my_marketplace_root" 
+              name="My Marketplace" 
+              parent="sale.sale_menu_root"
+              groups="jwl_marketplace.group_marketplace_vendor"
+              sequence="100"/>
+
+    <menuitem id="menu_vendor_my_products" 
+              name="My Products" 
+              parent="menu_vendor_my_marketplace_root"
+              action="product.product_template_action"
+              groups="jwl_marketplace.group_marketplace_vendor"
+              sequence="10"/>
+
+    <menuitem id="menu_vendor_my_orders" 
+              name="My Orders" 
+              parent="menu_vendor_my_marketplace_root"
+              action="action_view_vendor_orders"
+              groups="jwl_marketplace.group_marketplace_vendor"
+              sequence="20"/>
+
+    <menuitem id="menu_vendor_my_commissions" 
+              name="My Commissions" 
+              parent="menu_vendor_my_marketplace_root"
+              action="action_view_vendor_commissions"
+              groups="jwl_marketplace.group_marketplace_vendor"
+              sequence="30"/>
+
+</odoo>
+

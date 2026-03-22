@@ -1,0 +1,275 @@
+/* =========================================================
+   Silver Refining Dashboard (Odoo 19 backend)
+   Scoped to avoid impacting other backend views.
+   ========================================================= */
+
+   .o_refining_dashboard {
+    /* Odoo-ish neutrals */
+    --odoo-bg: #f5f5f6;
+    --odoo-card: #ffffff;
+    --odoo-border: #d8dadd;
+    --odoo-text: #2f3136;
+    --odoo-muted: #6b7280;
+    --odoo-primary: #2b85c3;
+    --accent: #f57c00; /* orange framing like the reference */
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    --radius: 6px;
+  
+    .ref_frame {
+      max-width: 980px;
+      margin: 18px auto;
+      border: 10px solid var(--accent);
+      border-radius: 10px;
+      background: var(--odoo-bg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+  
+    .ref_titlebar {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      font-weight: 700;
+      padding: 10px 12px;
+      letter-spacing: 0.2px;
+    }
+  
+    .ref_content {
+      padding: 12px;
+      color: var(--odoo-text);
+    }
+  
+    /* Filters */
+    .ref_filters {
+      background: var(--odoo-card);
+      border: 1px solid var(--odoo-border);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+  
+      .ref_field {
+        label {
+          display: block;
+          font-size: 12px;
+          color: var(--odoo-muted);
+          margin: 0 0 4px;
+          font-weight: 600;
+        }
+  
+        input,
+        select {
+          width: 100%;
+          padding: 9px 10px;
+          border: 1px solid var(--odoo-border);
+          border-radius: 5px;
+          background: #fff;
+          color: var(--odoo-text);
+          outline: none;
+  
+          &:focus {
+            border-color: rgba(43, 133, 195, 0.55);
+            box-shadow: 0 0 0 2px rgba(43, 133, 195, 0.15);
+          }
+        }
+      }
+  
+      .ref_btn {
+        height: 38px;
+        padding: 0 14px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 700;
+        background: var(--odoo-primary);
+        color: #fff;
+        cursor: pointer;
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+  
+        &:hover {
+          filter: brightness(0.97);
+        }
+      }
+    }
+  
+    /* KPI cards */
+    .ref_kpis {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+  
+      .ref_kpi {
+        background: var(--odoo-card);
+        border: 1px solid var(--odoo-border);
+        border-radius: var(--radius);
+        padding: 10px 12px;
+        box-shadow: var(--shadow);
+  
+        .t {
+          font-size: 12px;
+          color: var(--odoo-muted);
+          font-weight: 700;
+        }
+  
+        .v {
+          margin-top: 6px;
+          font-size: 18px;
+          font-weight: 800;
+        }
+      }
+    }
+  
+    /* Section cards */
+    .ref_section {
+      margin-top: 10px;
+      background: var(--odoo-card);
+      border: 1px solid var(--odoo-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+  
+      .hdr {
+        padding: 10px 12px;
+        font-weight: 800;
+        border-bottom: 1px solid var(--odoo-border);
+        background: linear-gradient(#fff, #fbfbfb);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+  
+        a {
+          text-decoration: none;
+          font-weight: 700;
+        }
+      }
+  
+      .body {
+        padding: 12px;
+      }
+    }
+  
+    /* Process flow */
+    .ref_flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 10px;
+  
+      .ref_node {
+        width: 420px;
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 10px;
+        align-items: center;
+      }
+  
+      .ref_pill {
+        background: var(--odoo-primary);
+        color: #fff;
+        border-radius: 6px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-weight: 800;
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+        text-transform: capitalize;
+        cursor: pointer;
+        user-select: none;
+  
+        &:hover {
+          filter: brightness(0.97);
+        }
+  
+        .ref_step {
+          font-weight: 800;
+        }
+      }
+  
+      .ref_meta {
+        font-size: 12px;
+        color: var(--odoo-text);
+        line-height: 1.3;
+  
+        b {
+          font-weight: 800;
+        }
+      }
+  
+      .ref_arrow {
+        width: 14px;
+        height: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #1f2937;
+        opacity: 0.55;
+        font-size: 18px;
+        margin: -2px 0 -2px;
+      }
+    }
+  
+    /* Charts layout helpers */
+    .ref_grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+  
+    .ref_chartbox {
+      padding: 8px 10px;
+    }
+  
+    .ref_legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 12px;
+      color: var(--odoo-muted);
+      margin-top: 6px;
+  
+      .ref_dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 6px;
+        vertical-align: middle;
+      }
+    }
+  
+    /* Responsive */
+    @media (max-width: 980px) {
+      .ref_frame {
+        margin: 0;
+        border-radius: 0;
+      }
+    }
+  
+    @media (max-width: 760px) {
+      .ref_filters {
+        grid-template-columns: 1fr 1fr;
+      }
+  
+      .ref_kpis {
+        grid-template-columns: 1fr 1fr;
+      }
+  
+      .ref_flow {
+        .ref_node {
+          width: 100%;
+          grid-template-columns: 1fr;
+        }
+      }
+  
+      .ref_grid2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+  

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_lot_form_jwl" model="ir.ui.view">
+        <field name="name">stock.lot.form.jwl</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="is_jewelry_scrap"/>
+                <field name="lot_weight_grams" invisible="not is_jewelry_scrap"/>
+                <field name="origin_complete" widget="boolean_toggle" invisible="not is_jewelry_scrap"/>
+                <field name="total_origin_weight_grams" invisible="not is_jewelry_scrap"/>
+            </xpath>
+            <xpath expr="//chatter" position="before">
+                <notebook invisible="not is_jewelry_scrap">
+                    <page string="Origins" name="origins">
+                        <header>
+                            <button name="action_open_link_origins_wizard" string="Link Origins" type="object" class="btn-primary"/>
+                        </header>
+                        <field name="origin_line_ids" nolabel="1">
+                            <list>
+                                <field name="origin_type"/>
+                                <field name="reference_lot_id"/>
+                                <field name="reference_text"/>
+                                <field name="contributed_weight_grams"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_lot_tree_jwl" model="ir.ui.view">
+        <field name="name">stock.lot.tree.jwl</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="is_jewelry_scrap" optional="hide"/>
+                <field name="origin_complete" widget="boolean_toggle" optional="hide" invisible="not is_jewelry_scrap"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_stock_lot_scrap" model="ir.actions.act_window">
+        <field name="name">Scrap Lots</field>
+        <field name="res_model">stock.lot</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_jewelry_scrap', '=', True)]</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>
+

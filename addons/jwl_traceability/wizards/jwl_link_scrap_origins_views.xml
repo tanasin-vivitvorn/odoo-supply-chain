@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_jwl_link_scrap_origins_wizard_form" model="ir.ui.view">
+        <field name="name">jwl.link.scrap.origins.wizard.form</field>
+        <field name="model">jwl.link.scrap.origins.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Link Scrap Origins">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="scrap_lot_id" readonly="1"/>
+                            <field name="scrap_lot_weight" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="total_allocated_weight" readonly="1"/>
+                            <field name="weight_difference" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="origin_line_ids" nolabel="1">
+                            <list>
+                                <field name="origin_type"/>
+                                <field name="reference_lot_id" invisible="origin_type == 'external'"/>
+                                <field name="reference_text" invisible="origin_type != 'external'"/>
+                                <field name="contributed_weight_grams"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_add_origin_line" string="Add Origin Line" type="object" class="btn-secondary"/>
+                    <button name="action_validate_and_save" string="Validate &amp; Save" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
+

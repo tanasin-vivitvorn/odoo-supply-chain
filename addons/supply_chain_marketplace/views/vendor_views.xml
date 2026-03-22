@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- List View -->
+  <record id="view_marketplace_vendor_list" model="ir.ui.view">
+    <field name="name">marketplace.vendor.list</field>
+    <field name="model">marketplace.vendor</field>
+    <field name="arch" type="xml">
+      <list string="Vendors"
+            decoration-success="state=='approved'"
+            decoration-warning="state=='pending'"
+            decoration-danger="state=='suspended'">
+        <field name="name"/>
+        <field name="tagline"/>
+        <field name="partner_id"/>
+        <field name="email"/>
+        <field name="commission_rate" string="Commission %"/>
+        <field name="product_count"   string="Products"/>
+        <field name="order_count"     string="Orders"/>
+        <field name="state" widget="badge"
+               decoration-success="state=='approved'"
+               decoration-warning="state=='pending'"
+               decoration-danger="state=='suspended'"/>
+        <button name="action_approve"  type="object" string="Approve"
+                invisible="state != 'pending'" icon="fa-check"/>
+        <button name="action_suspend"  type="object" string="Suspend"
+                invisible="state != 'approved'" icon="fa-pause"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Form View -->
+  <record id="view_marketplace_vendor_form" model="ir.ui.view">
+    <field name="name">marketplace.vendor.form</field>
+    <field name="model">marketplace.vendor</field>
+    <field name="arch" type="xml">
+      <form string="Marketplace Vendor">
+        <header>
+          <button name="action_approve"  type="object" string="Approve"
+                  class="oe_highlight" invisible="state != 'pending'"/>
+          <button name="action_suspend"  type="object" string="Suspend"
+                  invisible="state == 'suspended'"/>
+          <field name="state" widget="statusbar"
+                 statusbar_visible="pending,approved,suspended"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_view_products" type="object"
+                    class="oe_stat_button" icon="fa-box">
+              <field name="product_count" widget="statinfo" string="Products"/>
+            </button>
+            <button name="action_view_orders" type="object"
+                    class="oe_stat_button" icon="fa-shopping-cart">
+              <field name="order_count" widget="statinfo" string="Orders"/>
+            </button>
+          </div>
+          <field name="logo" widget="image" class="oe_avatar"/>
+          <div class="oe_title">
+            <h1><field name="name" placeholder="Store Name"/></h1>
+            <h3><field name="tagline" placeholder="Short tagline..."/></h3>
+          </div>
+          <group>
+            <group string="Vendor Details">
+              <field name="partner_id"/>
+              <field name="slug"/>
+              <field name="email"/>
+              <field name="phone"/>
+              <field name="website_url"/>
+              <field name="country_id"/>
+            </group>
+            <group string="Marketplace Settings">
+              <field name="commission_rate"/>
+              <field name="show_traceability"/>
+              <field name="active"/>
+            </group>
+          </group>
+          <group string="Users">
+            <field name="user_ids" widget="many2many_tags"/>
+          </group>
+          <notebook>
+            <page string="Store Description">
+              <field name="description" widget="html"/>
+            </page>
+            <page string="Store Banner">
+              <field name="banner" widget="image"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Kanban View -->
+  <record id="view_marketplace_vendor_kanban" model="ir.ui.view">
+    <field name="name">marketplace.vendor.kanban</field>
+    <field name="model">marketplace.vendor</field>
+    <field name="arch" type="xml">
+      <kanban class="o_kanban_mobile">
+        <field name="name"/>
+        <field name="state"/>
+        <field name="tagline"/>
+        <field name="product_count"/>
+        <field name="commission_rate"/>
+        <templates>
+          <t t-name="card">
+            <div class="d-flex align-items-center mb-2">
+              <field name="logo" widget="image" class="rounded me-2"
+                     style="width:48px;height:48px;object-fit:cover"/>
+              <div>
+                <strong><field name="name"/></strong>
+                <div class="text-muted small"><field name="tagline"/></div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span><field name="product_count"/> products</span>
+              <field name="state" widget="badge"
+                     decoration-success="state=='approved'"
+                     decoration-warning="state=='pending'"
+                     decoration-danger="state=='suspended'"/>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <!-- Search View -->
+  <record id="view_marketplace_vendor_search" model="ir.ui.view">
+    <field name="name">marketplace.vendor.search</field>
+    <field name="model">marketplace.vendor</field>
+    <field name="arch" type="xml">
+      <search string="Search Vendors">
+        <field name="name"/>
+        <field name="email"/>
+        <field name="partner_id"/>
+        <filter string="Pending"   name="pending"   domain="[('state','=','pending')]"/>
+        <filter string="Approved"  name="approved"  domain="[('state','=','approved')]"/>
+        <filter string="Suspended" name="suspended" domain="[('state','=','suspended')]"/>
+      </search>
+    </field>
+  </record>
+
+  <!-- Action -->
+  <record id="action_marketplace_vendor" model="ir.actions.act_window">
+    <field name="name">Vendors</field>
+    <field name="res_model">marketplace.vendor</field>
+    <field name="view_mode">list,kanban,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">No vendors yet</p>
+      <p>Create your first marketplace vendor to get started.</p>
+    </field>
+  </record>
+
+</odoo>

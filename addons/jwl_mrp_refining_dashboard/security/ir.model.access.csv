@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_jwl_winter_anchor_user,jwl.winter.anchor user,model_jwl_winter_anchor,base.group_user,1,1,1,0
+access_jwl_winter_anchor_manager,jwl.winter.anchor manager,model_jwl_winter_anchor,mrp.group_mrp_manager,1,1,1,1

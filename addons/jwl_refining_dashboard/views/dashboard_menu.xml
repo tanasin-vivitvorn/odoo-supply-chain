@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Client action -->
+    <record id="action_refining_dashboard_mock" model="ir.actions.client">
+        <field name="name">Silver Refining Process Dashboard</field>
+        <field name="tag">jwl_refining_dashboard_mock</field>
+    </record>
+
+    <!-- Menu: Manufacturing > Reporting > Refining Dashboard (Mock) -->
+    <menuitem id="menu_refining_dashboard_root"
+              name="Reporting"
+              parent="mrp.menu_mrp_report"
+              sequence="50"/>
+
+    <menuitem id="menu_refining_dashboard_mock"
+              name="Refining Dashboard (Mock)"
+              parent="menu_refining_dashboard_root"
+              action="action_refining_dashboard_mock"
+              sequence="10"/>
+</odoo>

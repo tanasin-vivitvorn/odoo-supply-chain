@@ -1,0 +1,19 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_marketplace_vendor_user,marketplace.vendor user,model_marketplace_vendor,base.group_user,1,1,1,1
+access_marketplace_vendor_public,marketplace.vendor public,model_marketplace_vendor,base.group_public,1,0,0,0
+access_marketplace_vendor_portal,marketplace.vendor portal,model_marketplace_vendor,base.group_portal,1,0,0,0
+access_marketplace_review_user,marketplace.review user,model_marketplace_review,base.group_user,1,1,1,0
+access_marketplace_review_public,marketplace.review public,model_marketplace_review,base.group_public,1,0,0,0
+access_marketplace_review_portal,marketplace.review portal,model_marketplace_review,base.group_portal,1,1,1,0
+access_marketplace_chat_user,marketplace.chat user,model_marketplace_chat,base.group_user,1,1,1,0
+access_marketplace_chat_portal,marketplace.chat portal,model_marketplace_chat,base.group_portal,1,1,1,0
+access_marketplace_chat_msg_user,marketplace.chat.message user,model_marketplace_chat_message,base.group_user,1,1,1,0
+access_marketplace_chat_msg_portal,marketplace.chat.message portal,model_marketplace_chat_message,base.group_portal,1,1,1,0
+access_marketplace_flash_user,marketplace.flash.sale user,model_marketplace_flash_sale,base.group_user,1,1,1,1
+access_marketplace_flash_public,marketplace.flash.sale public,model_marketplace_flash_sale,base.group_public,1,0,0,0
+access_marketplace_flash_portal,marketplace.flash.sale portal,model_marketplace_flash_sale,base.group_portal,1,0,0,0
+access_product_attribute_portal,product.attribute portal,product.model_product_attribute,base.group_portal,1,0,0,0
+access_product_attribute_value_portal,product.attribute.value portal,product.model_product_attribute_value,base.group_portal,1,0,0,0
+access_product_tmpl_attr_line_portal,product.template.attribute.line portal,product.model_product_template_attribute_line,base.group_portal,1,1,1,1
+access_product_tmpl_attr_value_portal,product.template.attribute.value portal,product.model_product_template_attribute_value,base.group_portal,1,0,0,0
+access_ir_attachment_portal,ir.attachment portal,base.model_ir_attachment,base.group_portal,1,1,1,1

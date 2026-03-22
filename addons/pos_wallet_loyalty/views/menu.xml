@@ -1,0 +1,6 @@
+<odoo>
+  <menuitem id="menu_ml_root" name="Wallet &amp; Loyalty" sequence="10"/>
+  <menuitem id="menu_ml_wallet" name="Wallets" parent="menu_ml_root" action="action_ml_wallets"/>
+  <menuitem id="menu_ml_loyalty" name="Loyalty Ledger" parent="menu_ml_root" action="action_ml_loyalty"/>
+  <menuitem id="menu_ml_reward" name="Rewards" parent="menu_ml_root" action="action_ml_reward"/>
+</odoo>

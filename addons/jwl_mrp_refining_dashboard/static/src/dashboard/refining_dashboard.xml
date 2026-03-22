@@ -1,0 +1,77 @@
+<templates xml:space="preserve">
+  <t t-name="jwl_mrp_refining_dashboard.RefiningDashboard">
+    <div class="o_action o_refining_dashboard">
+      <div class="ref_frame">
+        <div class="ref_titlebar">Silver Refining Process Dashboard</div>
+
+        <div class="ref_content">
+          <!-- Filters -->
+          <div class="ref_filters">
+            <!-- Replace these with proper Many2one widgets later; start simple -->
+            <div class="ref_field">
+              <label>Material Type</label>
+              <input t-model="state.filters.material_type_id" placeholder="material_type_id"/>
+            </div>
+            <div class="ref_field">
+              <label>Supplier</label>
+              <input t-model="state.filters.supplier_id" placeholder="supplier_id"/>
+            </div>
+            <div class="ref_field">
+              <label>From Date</label>
+              <input t-model="state.filters.date_from" placeholder="YYYY-MM-DD"/>
+            </div>
+            <div class="ref_field">
+              <label>To Date</label>
+              <input t-model="state.filters.date_to" placeholder="YYYY-MM-DD"/>
+            </div>
+            <button class="btn btn-primary" t-on-click="onSearch">Search</button>
+          </div>
+
+          <t t-if="state.loading">
+            <div class="mt-3">Loading…</div>
+          </t>
+
+          <t t-if="!state.loading and state.data">
+            <!-- KPIs -->
+            <div class="ref_kpis">
+              <div class="ref_kpi"><div class="t">Total Input</div><div class="v"><t t-esc="state.data.kpis.total_input"/> kg</div></div>
+              <div class="ref_kpi"><div class="t">Total Output</div><div class="v"><t t-esc="state.data.kpis.total_output"/> kg</div></div>
+              <div class="ref_kpi"><div class="t">Final Purity</div><div class="v"><t t-esc="state.data.kpis.final_purity"/>%</div></div>
+              <div class="ref_kpi"><div class="t">Overall Efficiency</div><div class="v"><t t-esc="state.data.kpis.overall_efficiency"/>%</div></div>
+            </div>
+
+            <!-- Process Flow -->
+            <div class="ref_section">
+              <div class="hdr">
+                Process Flow
+                <a class="ms-2" t-on-click="() => openMO(state.data.flow.mo_id)">
+                  <t t-esc="state.data.flow.mo_name"/>
+                </a>
+              </div>
+
+              <div class="body">
+                <div class="ref_flow">
+                  <t t-foreach="state.data.flow.nodes" t-as="n" t-key="n.workorder_id">
+                    <div class="ref_node">
+                      <div class="ref_pill" t-on-click="() => openWorkorder(n.workorder_id)">
+                        <span class="ref_step"><t t-esc="n.step_key"/></span>
+                      </div>
+                      <div class="ref_meta">
+                        <div><b>Input:</b> <t t-esc="n.input_qty"/> kg</div>
+                        <div><b>Output:</b> <t t-esc="n.output_qty"/> kg</div>
+                        <div><b>Purity:</b> <t t-esc="n.purity_pct"/>%</div>
+                      </div>
+                    </div>
+                    <div class="ref_arrow">↓</div>
+                  </t>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts: you can keep it simple at first (same static SVG), then upgrade to Chart.js -->
+          </t>
+        </div>
+      </div>
+    </div>
+  </t>
+</templates>

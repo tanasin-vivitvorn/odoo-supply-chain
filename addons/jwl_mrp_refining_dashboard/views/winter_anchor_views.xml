@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- List view (Odoo 19 uses <list>, not <tree>) -->
+  <record id="view_jwl_winter_anchor_list" model="ir.ui.view">
+    <field name="name">jwl.winter.anchor.list</field>
+    <field name="model">jwl.winter.anchor</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="production_id"/>
+        <field name="workorder_id"/>
+        <field name="event_type"/>
+        <field name="status"/>
+        <field name="tx_hash"/>
+        <field name="event_token_id"/>
+        <field name="create_date"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Form view -->
+  <record id="view_jwl_winter_anchor_form" model="ir.ui.view">
+    <field name="name">jwl.winter.anchor.form</field>
+    <field name="model">jwl.winter.anchor</field>
+    <field name="arch" type="xml">
+      <form string="Winter Anchor">
+        <sheet>
+          <group>
+            <field name="production_id"/>
+            <field name="workorder_id"/>
+          </group>
+          <group>
+            <field name="event_type"/>
+            <field name="status"/>
+          </group>
+          <group>
+            <field name="tx_hash" readonly="1"/>
+            <field name="event_token_id" readonly="1"/>
+          </group>
+
+          <notebook>
+            <page string="Payload">
+              <field name="payload_json" nolabel="1"/>
+            </page>
+            <page string="Error">
+              <field name="error_message" nolabel="1"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Action for MO smart button -->
+  <record id="action_jwl_winter_anchor_from_mo" model="ir.actions.act_window">
+    <field name="name">Blockchain Anchors</field>
+    <field name="res_model">jwl.winter.anchor</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('production_id', '=', active_id)]</field>
+    <field name="context">{'default_production_id': active_id}</field>
+  </record>
+
+  <!-- Optional global menu/action -->
+  <record id="action_jwl_winter_anchor_all" model="ir.actions.act_window">
+    <field name="name">All Blockchain Anchors</field>
+    <field name="res_model">jwl.winter.anchor</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_jwl_winter_anchor_all"
+            name="Blockchain Anchors"
+            parent="mrp.menu_mrp_root"
+            action="action_jwl_winter_anchor_all"
+            sequence="65"/>
+</odoo>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- LIST -->
+    <record id="view_jwl_trace_asset_list" model="ir.ui.view">
+        <field name="name">jwl.trace.asset.list</field>
+        <field name="model">jwl.trace.asset</field>
+        <field name="arch" type="xml">
+            <list string="Piece Assets">
+                <field name="piece_serial"/>
+                <field name="product_id"/>
+
+                <field name="provenance_status"
+                       widget="badge"
+                       decoration-success="provenance_status == 'complete'"
+                       decoration-danger="provenance_status == 'incomplete'"/>
+
+                <field name="chain_status"
+                       widget="badge"
+                       decoration-info="chain_status == 'anchored'"
+                       decoration-warning="chain_status == 'minted'"/>
+
+                <field name="compliance_status"
+                       widget="badge"
+                       decoration-success="compliance_status == 'compliant'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM -->
+    <record id="view_jwl_trace_asset_form" model="ir.ui.view">
+        <field name="name">jwl.trace.asset.form</field>
+        <field name="model">jwl.trace.asset</field>
+        <field name="arch" type="xml">
+            <form string="Piece Asset">
+                <header>
+                    <!-- FIX: avoid external action xmlid reference to prevent ParseError -->
+                    <button name="action_view_events"
+                            type="object"
+                            string="View Events"
+                            class="oe_highlight"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_workorders" icon="fa-tasks">
+                            <field name="workorder_ids" widget="statinfo" string="Work Orders"/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object" name="action_view_stock_moves" icon="fa-truck">
+                            <field name="stock_move_ids" widget="statinfo" string="Stock Moves"/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object" name="action_view_assay_reports" icon="fa-file-text">
+                            <field name="assay_report_ids" widget="statinfo" string="Assay Reports"/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object" name="action_view_events" icon="fa-link">
+                            <field name="event_ids" widget="statinfo" string="Events"/>
+                        </button>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="piece_serial"/>
+                            <field name="product_id"/>
+                            <field name="lot_id"/>
+                            <field name="production_id"/>
+                        </group>
+
+                        <group>
+                            <field name="token_name"/>
+                            <field name="token_ref"/>
+                            <field name="provenance_status" widget="statusbar"/>
+                            <field name="chain_status" widget="statusbar"/>
+                            <field name="compliance_status" widget="statusbar"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Provenance" name="provenance">
+                            <group>
+                                <field name="input_scrap_lot_ids" widget="many2many_tags"/>
+                                <field name="input_metal_lot_ids" widget="many2many_tags"/>
+                                <field name="input_stone_ids" widget="many2many_tags"/>
+                                <field name="recycled_percentage"/>
+                            </group>
+                        </page>
+
+                        <page string="Winter Timeline" name="winter_timeline">
+                            <field name="event_ids" nolabel="1">
+                                <list string="Blockchain Events" create="0" edit="0" delete="0">
+                                    <field name="event_type"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="tx_hash"/>
+                                    <field name="ipfs_cid"/>
+                                    <field name="create_date"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Compliance Checklist" name="compliance">
+                            <group>
+                                <field name="provenance_status" readonly="1"/>
+                                <field name="chain_status" readonly="1"/>
+                                <field name="compliance_status" readonly="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Documents" name="documents">
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- KANBAN -->
+    <record id="view_jwl_trace_asset_kanban" model="ir.ui.view">
+        <field name="name">jwl.trace.asset.kanban</field>
+        <field name="model">jwl.trace.asset</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column" sample="1">
+                <field name="piece_serial"/>
+                <field name="product_id"/>
+                <field name="provenance_status"/>
+                <field name="chain_status"/>
+                <field name="compliance_status"/>
+
+                <templates>
+                    <t t-name="card" class="row g-0">
+                        <main class="col-12">
+                            <div class="mb-1">
+                                <div class="d-flex mb-0 h5">
+                                    <field name="piece_serial" class="fw-bold"/>
+                                </div>
+                                <span t-if="record.product_id.value">
+                                    <field name="product_id"/>
+                                </span>
+                            </div>
+                            <div class="mt-2">
+                                <span class="badge me-1"
+                                      t-att-class="record.provenance_status.raw_value == 'complete' ? 'bg-success' : 'bg-danger'">
+                                    <field name="provenance_status"/>
+                                </span>
+                                <span class="badge me-1"
+                                      t-att-class="record.chain_status.raw_value == 'anchored' ? 'bg-info' : 'bg-warning'">
+                                    <field name="chain_status"/>
+                                </span>
+                                <span class="badge"
+                                      t-att-class="record.compliance_status.raw_value == 'compliant' ? 'bg-success' : 'bg-secondary'">
+                                    <field name="compliance_status"/>
+                                </span>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_jwl_trace_asset" model="ir.actions.act_window">
+        <field name="name">Piece Assets</field>
+        <field name="res_model">jwl.trace.asset</field>
+        <field name="view_mode">list,form,kanban</field>
+    </record>
+
+</odoo>

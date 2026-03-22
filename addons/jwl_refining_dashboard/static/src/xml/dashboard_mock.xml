@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jwl_refining_dashboard_mock.Template">
+    <div class="jwl_refdash">
+
+      <!-- Header -->
+      <div class="jwl_refdash__header">
+        <div class="jwl_refdash__title">Silver Refining Process Dashboard</div>
+      </div>
+
+      <!-- Filters -->
+      <div class="jwl_refdash__filters">
+        <div class="jwl_refdash__filter">
+          <label>Material Type</label>
+          <input type="text" placeholder="Select Material Type" t-model="state.filters.materialType"/>
+        </div>
+        <div class="jwl_refdash__filter">
+          <label>Supplier</label>
+          <input type="text" placeholder="Select Supplier" t-model="state.filters.supplier"/>
+        </div>
+        <div class="jwl_refdash__filter">
+          <label>From Date</label>
+          <input type="date" t-model="state.filters.fromDate"/>
+        </div>
+        <div class="jwl_refdash__filter">
+          <label>To Date</label>
+          <input type="date" t-model="state.filters.toDate"/>
+        </div>
+        <div class="jwl_refdash__filter jwl_refdash__filter--btn">
+          <button class="btn btn-primary" t-on-click="onSearch">Search</button>
+        </div>
+      </div>
+
+      <!-- KPI cards -->
+      <div class="jwl_refdash__kpis">
+        <div class="jwl_kpi">
+          <div class="jwl_kpi__label">Total Input</div>
+          <div class="jwl_kpi__value"><t t-esc="state.kpis.totalInputKg"/> kg</div>
+        </div>
+        <div class="jwl_kpi">
+          <div class="jwl_kpi__label">Total Output</div>
+          <div class="jwl_kpi__value"><t t-esc="state.kpis.totalOutputKg"/> kg</div>
+        </div>
+        <div class="jwl_kpi">
+          <div class="jwl_kpi__label">Final Purity</div>
+          <div class="jwl_kpi__value"><t t-esc="state.kpis.finalPurityPct"/>%</div>
+        </div>
+        <div class="jwl_kpi">
+          <div class="jwl_kpi__label">Overall Efficiency</div>
+          <div class="jwl_kpi__value"><t t-esc="state.kpis.overallEfficiencyPct.toFixed(2)"/>%</div>
+        </div>
+      </div>
+
+      <!-- Process Flow -->
+      <div class="jwl_refdash__section">
+        <div class="jwl_refdash__sectionTitle">Process Flow</div>
+
+        <div class="jwl_flow">
+          <t t-foreach="state.flow" t-as="step" t-key="step.label">
+            <div class="jwl_flow__row">
+              <div class="jwl_flow__node">
+                <div class="jwl_flow__icon">⚙</div>
+                <div class="jwl_flow__name"><t t-esc="step.label"/></div>
+              </div>
+              <div class="jwl_flow__meta">
+                <div>Input: <b><t t-esc="step.input"/></b> kg</div>
+                <div>Output: <b><t t-esc="step.output"/></b> kg</div>
+                <div>Purity: <b><t t-esc="step.purity"/></b>%</div>
+              </div>
+            </div>
+            <div class="jwl_flow__arrow">↓</div>
+          </t>
+        </div>
+      </div>
+
+      <!-- Efficiency & Purity by Process (Mock bars) -->
+      <div class="jwl_refdash__section">
+        <div class="jwl_refdash__sectionTitle">Efficiency and Purity by Process</div>
+
+        <div class="jwl_barChart">
+          <div class="jwl_barChart__legend">
+            <span class="jwl_leg jwl_leg--eff">Efficiency (%)</span>
+            <span class="jwl_leg jwl_leg--pur">Purity (%)</span>
+          </div>
+
+          <div class="jwl_barChart__grid">
+            <t t-foreach="state.effPurityByStep.labels" t-as="lbl" t-key="lbl">
+              <t t-set="i" t-value="state.effPurityByStep.labels.indexOf(lbl)"/>
+              <div class="jwl_barChart__col">
+                <div class="jwl_barChart__bars">
+                  <div class="jwl_bar jwl_bar--eff"
+                       t-att-style="'height:' + (state.effPurityByStep.efficiency[i]) + '%'"></div>
+                  <div class="jwl_bar jwl_bar--pur"
+                       t-att-style="'height:' + (state.effPurityByStep.purity[i]) + '%'"></div>
+                </div>
+                <div class="jwl_barChart__label"><t t-esc="lbl"/></div>
+              </div>
+            </t>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom row: Trend + Defects -->
+      <div class="jwl_refdash__bottomRow">
+
+        <!-- Trend (simple SVG line) -->
+        <div class="jwl_refdash__panel">
+          <div class="jwl_refdash__sectionTitle">Overall Efficiency Trend</div>
+
+          <svg class="jwl_lineSvg" viewBox="0 0 600 220" preserveAspectRatio="none">
+            <!-- Axes -->
+            <line x1="40" y1="190" x2="590" y2="190" class="jwl_axis"/>
+            <line x1="40" y1="20" x2="40" y2="190" class="jwl_axis"/>
+
+            <!-- Line (static points mapped roughly) -->
+            <polyline class="jwl_line"
+              points="40,120 170,110 300,105 430,100 590,95" />
+            <!-- Points -->
+            <circle class="jwl_pt" cx="40" cy="120" r="4"/>
+            <circle class="jwl_pt" cx="170" cy="110" r="4"/>
+            <circle class="jwl_pt" cx="300" cy="105" r="4"/>
+            <circle class="jwl_pt" cx="430" cy="100" r="4"/>
+            <circle class="jwl_pt" cx="590" cy="95" r="4"/>
+          </svg>
+
+          <div class="jwl_lineLabels">
+            <t t-foreach="state.trend.labels" t-as="d" t-key="d">
+              <span><t t-esc="d"/></span>
+            </t>
+          </div>
+        </div>
+
+        <!-- Defects (simple donut with legend) -->
+        <div class="jwl_refdash__panel">
+          <div class="jwl_refdash__sectionTitle">Defect Causes during Purification</div>
+
+          <!-- Static donut using stroke-dasharray (values: 40/30/20/10) -->
+          <div class="jwl_donutWrap">
+            <svg class="jwl_donut" viewBox="0 0 42 42">
+              <circle class="jwl_donut__bg" cx="21" cy="21" r="15.9155"></circle>
+
+              <!-- Each slice is a circle with different dasharray -->
+              <!-- Total = 100 -->
+              <circle class="jwl_donut__slice s1" cx="21" cy="21" r="15.9155"
+                      stroke-dasharray="40 60" stroke-dashoffset="25"></circle>
+              <circle class="jwl_donut__slice s2" cx="21" cy="21" r="15.9155"
+                      stroke-dasharray="30 70" stroke-dashoffset="-15"></circle>
+              <circle class="jwl_donut__slice s3" cx="21" cy="21" r="15.9155"
+                      stroke-dasharray="20 80" stroke-dashoffset="-45"></circle>
+              <circle class="jwl_donut__slice s4" cx="21" cy="21" r="15.9155"
+                      stroke-dasharray="10 90" stroke-dashoffset="-65"></circle>
+            </svg>
+
+            <div class="jwl_donutLegend">
+              <t t-foreach="state.defects" t-as="d" t-key="d.label">
+                <div class="jwl_donutLegend__item">
+                  <span class="jwl_dot" t-att-class="'dot_' + state.defects.indexOf(d)"></span>
+                  <span class="jwl_txt"><t t-esc="d.label"/></span>
+                  <span class="jwl_val"><t t-esc="d.value"/></span>
+                </div>
+              </t>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </t>
+</templates>

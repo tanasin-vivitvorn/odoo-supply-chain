@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- ── Top-level menu ─────────────────────────────────────────────────── -->
+  <menuitem id="menu_blockchain_root"
+            name="Blockchain"
+            sequence="90"
+            web_icon="supply_chain_blockchain,static/description/icon.png"/>
+
+  <!-- ── Sub-menus ──────────────────────────────────────────────────────── -->
+  <menuitem id="menu_blockchain_events"
+            name="Events Log"
+            parent="menu_blockchain_root"
+            action="action_blockchain_event"
+            sequence="10"/>
+
+  <menuitem id="menu_blockchain_settings"
+            name="Configuration"
+            parent="menu_blockchain_root"
+            sequence="90"
+            groups="base.group_system"/>
+
+</odoo>

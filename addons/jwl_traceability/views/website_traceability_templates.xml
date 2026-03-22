@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Add traceability badge on product page -->
+    <template id="website_sale_product_traceability" inherit_id="website_sale.product" name="Product Traceability Badge">
+        <xpath expr="//div[@id='o_wsale_product_details_content']//div[@class='o_wsale_product_details_content_section o_wsale_product_details_content_section_cta mb-4']" position="after">
+            <t t-set="public_trace_assets" t-value="product.get_public_trace_assets()"/>
+            <div t-if="public_trace_assets" class="o_wsale_product_details_content_section mb-4">
+                <div class="alert alert-info d-flex align-items-center" role="alert">
+                    <i class="fa fa-diamond me-2" style="font-size: 1.2em;"></i>
+                    <div class="flex-grow-1">
+                        <strong>Traceability Verified</strong>
+                        <p class="mb-0 mt-1">
+                            This product has <t t-esc="len(public_trace_assets)"/> traceable asset(s) with blockchain verification.
+                            <a t-attf-href="/traceability/#{public_trace_assets[0].id}" class="alert-link ms-1" target="_blank">
+                                View Traceability Details <i class="fa fa-external-link ms-1"></i>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Public traceability detail page -->
+    <template id="traceability_public_page" name="Traceability Detail Page">
+        <t t-call="website.layout">
+            <t t-set="title">Traceability Details</t>
+            <div id="wrap" class="oe_structure oe_empty">
+                <div class="container mt-5 mb-5">
+                    <div class="row">
+                        <div class="col-12">
+                            <h1 class="mb-4">
+                                <i class="fa fa-diamond me-2"></i>
+                                Traceability Information
+                            </h1>
+                            
+                            <div class="card shadow-sm">
+                                <div class="card-header bg-primary text-white">
+                                    <h3 class="card-title mb-0">
+                                        <t t-esc="asset.piece_serial"/>
+                                    </h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <h5>Product Information</h5>
+                                            <p class="mb-1">
+                                                <strong>Product:</strong> <t t-esc="asset.product_tmpl_id.name"/>
+                                            </p>
+                                            <p class="mb-1">
+                                                <strong>Serial Number:</strong> <t t-esc="asset.piece_serial"/>
+                                            </p>
+                                            <p class="mb-1" t-if="asset.weight_grams">
+                                                <strong>Weight:</strong> <t t-esc="asset.weight_grams"/> grams
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h5>Blockchain Verification</h5>
+                                            <p class="mb-1">
+                                                <strong>Status:</strong>
+                                                <span t-if="asset.chain_status == 'anchored'" class="badge bg-success">
+                                                    <i class="fa fa-check-circle me-1"></i>Anchored
+                                                </span>
+                                                <span t-elif="asset.chain_status == 'minted'" class="badge bg-info">
+                                                    <i class="fa fa-check me-1"></i>Minted
+                                                </span>
+                                                <span t-else="" class="badge bg-warning">
+                                                    <i class="fa fa-clock me-1"></i>Pending
+                                                </span>
+                                            </p>
+                                            <p class="mb-1" t-if="asset.token_ref">
+                                                <strong>Token Reference:</strong> 
+                                                <code><t t-esc="asset.token_ref"/></code>
+                                            </p>
+                                            <p class="mb-1" t-if="asset.token_name">
+                                                <strong>Token Name:</strong> 
+                                                <code><t t-esc="asset.token_name"/></code>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-3" t-if="asset.compliance_status == 'compliant'">
+                                        <div class="col-12">
+                                            <h5>Compliance Status</h5>
+                                            <div class="alert alert-success">
+                                                <i class="fa fa-check-circle me-2"></i>
+                                                <strong>Compliant:</strong> All compliance steps have been verified.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row" t-if="asset.assay_report_ids">
+                                        <div class="col-12">
+                                            <h5>Assay Reports</h5>
+                                            <ul class="list-group">
+                                                <li t-foreach="asset.assay_report_ids" t-as="assay" class="list-group-item">
+                                                    <strong><t t-esc="assay.report_number"/></strong>
+                                                    <span class="text-muted ms-2">
+                                                        <t t-if="assay.hallmark_code">
+                                                            Hallmark: <t t-esc="assay.hallmark_code"/>
+                                                        </t>
+                                                        <t t-if="assay.purity_result">
+                                                            <t t-if="assay.hallmark_code"> - </t>
+                                                            <t t-esc="assay.purity_result"/>
+                                                        </t>
+                                                    </span>
+                                                    <span t-if="assay.status == 'passed'" class="badge bg-success ms-2">
+                                                        <i class="fa fa-check me-1"></i>Passed
+                                                    </span>
+                                                    <span t-elif="assay.status == 'failed'" class="badge bg-danger ms-2">
+                                                        <i class="fa fa-times me-1"></i>Failed
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 text-center">
+                                <a t-attf-href="/shop/product/#{asset.product_tmpl_id.id}" class="btn btn-primary">
+                                    <i class="fa fa-arrow-left me-2"></i>Back to Product
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Traceability badge in product list/card (optional) -->
+    <template id="website_sale_product_traceability_badge" inherit_id="website_sale.products_item" name="Product Traceability Badge in List">
+        <xpath expr="//h2[@class='o_wsale_products_item_title text-break']" position="after">
+            <t t-set="public_trace_assets" t-value="product.get_public_trace_assets()"/>
+            <div t-if="public_trace_assets" class="mt-2">
+                <span class="badge bg-info">
+                    <i class="fa fa-diamond me-1"></i>Traceable
+                </span>
+            </div>
+        </xpath>
+    </template>
+</odoo>
+

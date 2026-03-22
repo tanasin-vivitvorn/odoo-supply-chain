@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Default system parameter: marketplace commission -->
+  <record id="param_marketplace_commission" model="ir.config_parameter">
+    <field name="key">marketplace.default_commission_rate</field>
+    <field name="value">10.0</field>
+  </record>
+
+  <!-- Default system parameter: marketplace name -->
+  <record id="param_marketplace_name" model="ir.config_parameter">
+    <field name="key">marketplace.name</field>
+    <field name="value">Palmyra Marketplace</field>
+  </record>
+</odoo>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_jwl_marketplace" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.jwl.marketplace</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Marketplace" string="Marketplace" name="jwl_marketplace" groups="jwl_marketplace.group_marketplace_manager">
+                    <block title="Marketplace" name="marketplace_settings">
+                        <setting 
+                            id="allow_platform_products_setting" 
+                            string="Allow Platform Products" 
+                            help="Enable this to allow products without a vendor to be sold on the marketplace. If disabled, only vendor products can be sold."
+                        >
+                            <field name="allow_platform_products"/>
+                        </setting>
+                        <setting 
+                            id="commission_rate_setting" 
+                            string="Default Commission Rate" 
+                            help="Default commission rate (in percentage) for new vendors."
+                        >
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="commission_rate" string="Rate (%)" class="col-lg-3 o_light_label"/>
+                                    <field name="commission_rate" class="oe_inline"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
+

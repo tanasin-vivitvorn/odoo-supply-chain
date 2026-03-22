@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+  <record id="anchor_scrap_demo" model="jwl.winter.anchor">
+    <field name="production_id" ref="mrp_production_demo_refining"/>
+    <field name="workorder_id" ref="wo_scrap_demo"/>
+    <field name="event_type">transformation</field>
+    <field name="status">confirmed</field>
+    <field name="tx_hash">9d8f...a12c</field>
+    <field name="event_token_id">asset1...scrap</field>
+    <field name="payload_json">{&quot;mock&quot;:true,&quot;step&quot;:&quot;scrap&quot;}</field>
+  </record>
+
+  <record id="anchor_refining_demo" model="jwl.winter.anchor">
+    <field name="production_id" ref="mrp_production_demo_refining"/>
+    <field name="workorder_id" ref="wo_refining_demo"/>
+    <field name="event_type">transformation</field>
+    <field name="status">submitted</field>
+    <field name="tx_hash">1ab3...0f9e</field>
+    <field name="payload_json">{&quot;mock&quot;:true,&quot;step&quot;:&quot;refining&quot;}</field>
+  </record>
+
+  <record id="anchor_melting_demo" model="jwl.winter.anchor">
+    <field name="production_id" ref="mrp_production_demo_refining"/>
+    <field name="workorder_id" ref="wo_melting_demo"/>
+    <field name="event_type">transformation</field>
+    <field name="status">failed</field>
+    <field name="error_message">UTxO busy; retry scheduled</field>
+  </record>
+
+</odoo>

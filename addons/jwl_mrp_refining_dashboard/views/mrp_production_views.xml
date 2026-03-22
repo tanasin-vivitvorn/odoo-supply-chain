@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- =========================
+       MRP Production (MO) form
+       ========================= -->
+  <record id="view_mrp_production_form_inherit_refining" model="ir.ui.view">
+    <field name="name">mrp.production.form.inherit.refining.dashboard</field>
+    <field name="model">mrp.production</field>
+    <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+    <field name="arch" type="xml">
+
+      <!-- Add fields near header / main info -->
+      <xpath expr="//sheet//group" position="inside">
+        <group string="Traceability">
+          <field name="x_manufacturer_id"/>
+          <field name="x_material_type_id"/>
+        </group>
+      </xpath>
+
+      <!-- Add smart button to open anchors -->
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button type="action"
+            class="oe_stat_button"
+            icon="fa-link"
+            name="%(jwl_mrp_refining_dashboard.action_jwl_winter_anchor_from_mo)d"
+            context="{'default_production_id': id}">
+          <div class="o_stat_info">
+            <span class="o_stat_text">Blockchain</span>
+            <span class="o_stat_text">Anchors</span>
+          </div>
+        </button>
+      </xpath>
+
+    </field>
+  </record>
+
+  <!-- =========================
+       Work Order form extension
+       ========================= -->
+ 
+
+</odoo>
